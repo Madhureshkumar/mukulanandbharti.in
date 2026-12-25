@@ -1,0 +1,26 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<div class="sticky-wa-bar" role="region" aria-label="Quick WhatsApp contact">
+  <WhatsAppButton label="WhatsApp par baat karo" block={true} />
+</div>
+
+<style>
+  .sticky-wa-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    background-color: var(--bg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .sticky-wa-bar {
+      display: none;
+    }
+  }
+</style>

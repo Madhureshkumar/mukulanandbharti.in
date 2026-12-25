@@ -1,14 +1,11 @@
 ---
+import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{site.pagesMeta.work.title}</title>
-  </head>
-  <body>
-    <h1>{site.pagesMeta.work.title}</h1>
-  </body>
-</html>
+<Base title={site.pagesMeta.work.title} description={site.pagesMeta.work.description}>
+  <section class="section">
+    <div class="container">
+      <h1>{site.pagesMeta.work.title}</h1>
+    </div>
+  </section>
+</Base>

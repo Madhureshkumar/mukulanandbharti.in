@@ -5,13 +5,17 @@
 
 :root {
   /* Core palette (strictly from AGENTS.md) */
-  --color-bg: #fff9f2;
+  --bg: #fff9f2;
+  --ink: #1a1512;
+  --accent: #e8590c;
+
+  --color-bg: var(--bg);
   --color-surface: #ffffff;
   --color-surface-soft: #f6ede2;
-  --color-ink: #1a1512;
+  --color-ink: var(--ink);
   --color-ink-muted: #4f4640;
   --color-border: #e2d5c7;
-  --color-accent: #e8590c;
+  --color-accent: var(--accent);
   --color-accent-dark: #c94806;
 
   /* WhatsApp green — ONLY use on WhatsApp buttons */

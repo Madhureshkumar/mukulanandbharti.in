@@ -1,0 +1,137 @@
+---
+import { site } from '../data/site';
+import { buildWhatsAppUrl } from '../lib/whatsapp';
+
+const year = new Date().getFullYear();
+const waHref = buildWhatsAppUrl(site.owner.whatsapp, site.defaultWhatsAppMessage);
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">{site.owner.name}</p>
+      <p class="small muted">{site.owner.replyWindow}</p>
+      <p class="small footer-honesty">
+        AI-generated content is labelled. Spec work is labelled.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Contact</h2>
+      <ul class="footer-list">
+        <li>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="footer-link">
+            WhatsApp: {site.owner.whatsappDisplay}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.owner.email}`} class="footer-link">
+            {site.owner.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.owner.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            Instagram: {site.owner.instagram}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Legal</h2>
+      <ul class="footer-list">
+        <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+        <li><a href="/terms" class="footer-link">Terms of Service</a></li>
+      </ul>
+      <p class="small muted footer-city">{site.owner.city}, India</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="small muted">&copy; {year} {site.owner.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-surface-soft);
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6) var(--space-5);
+    margin-top: var(--space-7);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+    }
+  }
+
+  .footer-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: var(--space-1);
+    color: var(--ink);
+  }
+
+  .footer-honesty {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0;
+  }
+
+  .footer-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+    color: var(--ink);
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--ink);
+    text-decoration: underline;
+    word-break: break-word;
+  }
+
+  .footer-link:hover {
+    color: var(--color-accent-dark);
+  }
+
+  .footer-city {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+</style>
