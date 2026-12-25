@@ -1,11 +1,315 @@
 ---
 import Base from '../layouts/Base.astro';
+import PackageCard from '../components/PackageCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site';
+
+const mainPackages = site.packages.slice(0, 3);
+const extraMonthly = site.packages[3];
+const allPackages = site.packages;
+
+// FAQ subset: revision, payment, guarantee (No)
+const faqSubset = site.faqs.filter((faq) => {
+  const q = faq.question.toLowerCase();
+  return q.includes('revision') || q.includes('payment') || q.includes('guarantee');
+});
+
+function getHookLabel(videoCount: string): string {
+  const count = parseInt(videoCount.replace(/\D/g, ''), 10) || 1;
+  return count === 1 ? '1 hook + script' : `${count} hooks + scripts`;
+}
 ---
-<Base title={site.pagesMeta.packages.title} description={site.pagesMeta.packages.description}>
+
+<Base
+  title={site.pagesMeta.packages.title}
+  description={site.pagesMeta.packages.description}
+>
+  <!-- Top Packages -->
   <section class="section">
     <div class="container">
-      <h1>{site.pagesMeta.packages.title}</h1>
+      <h1>Packages & Pricing</h1>
+      <p class="section-intro">
+        Seedhi pricing — koi hidden charge nahi. {site.notIncludedNote}
+      </p>
+
+      <div class="grid-cards grid-3">
+        {mainPackages.map((pkg) => (
+          <PackageCard pkg={pkg} />
+        ))}
+      </div>
+
+      {extraMonthly && (
+        <div class="extra-monthly-box">
+          <div>
+            <h2 class="extra-title">{extraMonthly.name} — {extraMonthly.priceDisplay}</h2>
+            <p class="small muted">
+              {extraMonthly.videoCount} · {extraMonthly.duration} · {extraMonthly.format} · {extraMonthly.revisions}
+            </p>
+          </div>
+          <WhatsAppButton
+            label={`${extraMonthly.name} — WhatsApp`}
+            message={extraMonthly.whatsappMessage}
+          />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Package Comparison</h2>
+      <p class="table-hint small muted">Phone par side-scroll karke poori table dekhein &rarr;</p>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Package comparison table">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col" class="sticky-col">Feature</th>
+              {allPackages.map((pkg) => (
+                <th scope="col">
+                  {pkg.name}
+                  <span class="th-price">{pkg.priceDisplay}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="sticky-col">Videos</th>
+              {allPackages.map((pkg) => <td>{pkg.videoCount}</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">Hooks</th>
+              {allPackages.map((pkg) => <td>{getHookLabel(pkg.videoCount)}</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">Revisions</th>
+              {allPackages.map((pkg) => <td>{pkg.revisions}</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">Delivery</th>
+              {allPackages.map((pkg) => <td>{pkg.deliveryDays}</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">Script approval</th>
+              {allPackages.map(() => <td>Yes (pehle)</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">Captions</th>
+              {allPackages.map(() => <td>Yes</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">AI label</th>
+              {allPackages.map(() => <td>Yes</td>)}
+            </tr>
+            <tr>
+              <th scope="row" class="sticky-col">Ad management</th>
+              {allPackages.map(() => <td><strong>No</strong></td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-step Process -->
+  <section class="section">
+    <div class="container">
+      <h2>Kaise shuru karein</h2>
+      <p class="section-intro">{site.owner.replyWindow}</p>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <!-- Payment & GST note -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Payment & GST Note</h2>
+      <div class="notice-box">
+        <p><strong>Payment:</strong> Advance via UPI, confirmed on WhatsApp before payment.</p>
+        <p><strong>GST:</strong> {site.owner.gstStatus}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ subset -->
+  <section class="section">
+    <div class="container">
+      <h2>Payment, Revision & Guarantee (FAQ)</h2>
+      <div class="faq-list">
+        {faqSubset.map((faq) => (
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span>{faq.question}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-a">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .extra-monthly-box {
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .extra-monthly-box {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .extra-title {
+    font-size: 1.2rem;
+    margin: 0 0 var(--space-1);
+  }
+
+  .extra-monthly-box p {
+    margin: 0;
+  }
+
+  .table-hint {
+    margin-bottom: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .table-hint {
+      display: none;
+    }
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .compare-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .compare-table thead th {
+    background-color: var(--color-surface-soft);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .th-price {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-accent-dark);
+    margin-top: 2px;
+  }
+
+  .sticky-col {
+    position: sticky;
+    left: 0;
+    background-color: var(--color-surface);
+    font-weight: 600;
+    min-width: 126px;
+    border-right: 1px solid var(--color-border);
+    z-index: 1;
+  }
+
+  .compare-table thead .sticky-col {
+    background-color: var(--color-surface-soft);
+    z-index: 2;
+  }
+
+  .compare-table tbody tr:last-child th,
+  .compare-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* FAQ subset styling */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 74ch;
+  }
+
+  .faq-item {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: var(--space-4);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-q:hover {
+    background-color: var(--color-surface-soft);
+  }
+
+  .faq-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--color-accent-dark);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    padding: 0 var(--space-4) var(--space-4);
+    color: var(--color-ink-muted);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq-a p {
+    margin: var(--space-3) 0 0;
+  }
+</style>

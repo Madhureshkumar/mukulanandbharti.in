@@ -1,0 +1,129 @@
+---
+import type { PackageItem } from '../data/site';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  pkg: PackageItem;
+}
+
+const { pkg } = Astro.props;
+const numericCount = parseInt(pkg.videoCount.replace(/\D/g, ''), 10) || 1;
+const perVideoPrice = Math.round(pkg.priceInr / numericCount);
+const perVideoDisplay =
+  numericCount === 1
+    ? `₹${perVideoPrice.toLocaleString('en-IN')} / video`
+    : `≈ ₹${perVideoPrice.toLocaleString('en-IN')} / video`;
+---
+
+<article class:list={['pkg-card', { 'is-highlighted': pkg.isHighlighted }]}>
+  <div class="pkg-top">
+    <div class="pkg-header-row">
+      <h3 class="pkg-name">{pkg.name}</h3>
+      {pkg.badge && <span class="badge badge-accent">{pkg.badge}</span>}
+    </div>
+    <p class="pkg-price">{pkg.priceDisplay}</p>
+    <p class="pkg-per-video small"><strong>{perVideoDisplay}</strong></p>
+    <p class="pkg-count muted small">
+      {pkg.videoCount} · {pkg.duration} · {pkg.format}
+    </p>
+  </div>
+
+  <ul class="pkg-list">
+    {pkg.includes.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  <div class="pkg-meta">
+    <p class="small"><strong>Delivery:</strong> {pkg.deliveryDays}</p>
+    <p class="small"><strong>Revisions:</strong> {pkg.revisions}</p>
+    <p class="small pkg-not-included">{pkg.notIncluded}</p>
+  </div>
+
+  <div class="pkg-cta">
+    <WhatsAppButton
+      label={`${pkg.name} — WhatsApp`}
+      message={pkg.whatsappMessage}
+      block={true}
+    />
+  </div>
+</article>
+
+<style>
+  .pkg-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .pkg-card.is-highlighted {
+    border: 2px solid var(--accent);
+  }
+
+  .pkg-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-2);
+  }
+
+  .pkg-name {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .pkg-price {
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 var(--space-1);
+    color: var(--ink);
+  }
+
+  .pkg-per-video {
+    color: var(--color-accent-dark);
+    margin: 0 0 var(--space-1);
+  }
+
+  .pkg-count {
+    margin: 0;
+  }
+
+  .pkg-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+
+  .pkg-meta {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .pkg-meta p {
+    margin: 0;
+  }
+
+  .pkg-not-included {
+    color: var(--color-ink-muted);
+    margin-top: var(--space-1) !important;
+  }
+
+  .pkg-cta {
+    margin-top: auto;
+  }
+</style>
