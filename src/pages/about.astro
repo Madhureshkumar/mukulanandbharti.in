@@ -1,11 +1,154 @@
 ---
 import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site';
 ---
-<Base title={site.pagesMeta.about.title} description={site.pagesMeta.about.description}>
+
+<Base
+  title={site.pagesMeta.about.title}
+  description={site.pagesMeta.about.description}
+>
   <section class="section">
+    <div class="container about-hero">
+      <div class="about-photo-box">
+        <div class="photo-fallback" aria-hidden="true">
+          <span class="badge">[MY_PHOTO]</span>
+          <span class="small muted">Civilian clothes only</span>
+        </div>
+        <img
+          src={site.owner.photo.src}
+          alt={site.owner.photo.alt}
+          width="320"
+          height="320"
+          loading="lazy"
+          class="about-photo"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <div class="about-intro">
+        <h1>{site.owner.name}</h1>
+        <p class="about-location small muted">{site.owner.city}, India</p>
+
+        <p>
+          Main {site.owner.name} hoon. Main coaching institutes aur local businesses ke liye Hindi/Hinglish AI UGC ad videos banata hoon - hook, script aur edit ke saath.
+        </p>
+        <p>
+          Main abhi building-in-public hoon: seekh raha hoon, spec work bana raha hoon, sab labelled hai. Isiliye trial price kam hai aur kaam transparent hai.
+        </p>
+        <p>
+          <strong>Reply time:</strong> Shaam ko reply karta hoon, 24 ghante ke andar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
     <div class="container">
-      <h1>{site.pagesMeta.about.title}</h1>
+      <h2>Main kya nahi karta</h2>
+      <ul class="not-list">
+        <li>Fake testimonial nahi banata.</li>
+        <li>Guaranteed admission ya sales ka vaada nahi karta.</li>
+        <li>Ad account (Meta/Google) manage nahi karta.</li>
+        <li>Bina label ke AI content nahi banata.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-cta-box">
+      <h2>Aage kya karein?</h2>
+      <div class="cta-row">
+        <a href="/work" class="btn btn-outline">Samples dekho</a>
+        <WhatsAppButton
+          label="WhatsApp par baat karo"
+          message={site.defaultWhatsAppMessage}
+        />
+        <a
+          href={site.owner.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          Instagram follow karo ({site.owner.instagram})
+        </a>
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .about-hero {
+      grid-template-columns: 260px 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .about-photo-box {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+    overflow: hidden;
+  }
+
+  .photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    text-align: center;
+    padding: var(--space-3);
+  }
+
+  .about-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-location {
+    margin-top: calc(var(--space-1) * -1);
+    margin-bottom: var(--space-4);
+    font-weight: 600;
+  }
+
+  .about-intro p {
+    max-width: 62ch;
+  }
+
+  .not-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 60ch;
+  }
+
+  .about-cta-box h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

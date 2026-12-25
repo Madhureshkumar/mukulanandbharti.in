@@ -1,11 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site';
 ---
-<Base title={site.pagesMeta.notFound.title} description={site.pagesMeta.notFound.description} noIndex={true}>
+
+<Base
+  title={site.pagesMeta.notFound.title}
+  description={site.pagesMeta.notFound.description}
+  noIndex={true}
+>
   <section class="section">
-    <div class="container">
-      <h1>{site.pagesMeta.notFound.title}</h1>
+    <div class="container not-found-box">
+      <p class="badge badge-accent">404</p>
+      <h1>Yeh page nahi mila</h1>
+      <p class="muted">
+        Shayad link galat hai ya page move ho gaya hai. Aap seedhe Home par ja sakte hain ya WhatsApp par poochh sakte hain.
+      </p>
+      <div class="nf-ctas">
+        <a href="/" class="btn btn-outline">Home par jayein</a>
+        <WhatsAppButton
+          label="WhatsApp par baat karo"
+          message={site.defaultWhatsAppMessage}
+        />
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .not-found-box {
+    max-width: 560px;
+    padding-block: var(--space-6);
+  }
+
+  .not-found-box h1 {
+    margin-top: var(--space-3);
+  }
+
+  .nf-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+</style>

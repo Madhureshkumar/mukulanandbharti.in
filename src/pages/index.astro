@@ -1,11 +1,358 @@
 ---
 import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import ProofStrip from '../components/ProofStrip.astro';
+import VideoCard from '../components/VideoCard.astro';
+import PackageCard from '../components/PackageCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FaqList from '../components/FaqList.astro';
 import { site } from '../data/site';
+
+const trialPkg = site.packages[0];
+const heroVideo = site.videos[0];
+const homePackages = site.packages.slice(0, 3);
+const extraPackage = site.packages[3];
 ---
-<Base title={site.pagesMeta.home.title} description={site.pagesMeta.home.description}>
-  <section class="section">
+
+<Base
+  title={site.pagesMeta.home.title}
+  description={site.pagesMeta.home.description}
+>
+  <!-- 1. Hero -->
+  <section class="section hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">{site.heroEyebrow}</p>
+        <h1>{site.heroTitle}</h1>
+        <p class="hero-sub">{site.heroSubtitle}</p>
+
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-outline">{site.heroSecondaryCta}</a>
+          <WhatsAppButton
+            label={`${trialPkg.priceDisplay} ${site.heroPrimaryCta}`}
+            message={trialPkg.whatsappMessage}
+          />
+        </div>
+
+        <ul class="trust-chips" aria-label="Key promises">
+          {site.trustChips.map((chip) => (
+            <li class="trust-chip">{chip.label}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <VideoCard video={heroVideo} phoneFrame={true} showDetails={false} />
+        <p class="hero-video-caption small muted">{heroVideo.specLabel}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Honest proof strip -->
+  <ProofStrip />
+
+  <!-- 3. Work preview (3 spec videos) -->
+  <section id="work" class="section">
     <div class="container">
-      <h1>{site.pagesMeta.home.title}</h1>
+      <h2>Spec Sample Videos</h2>
+      <p class="section-intro">
+        Neeche saare samples fictional businesses ke liye banaye gaye hain — sirf hook, script aur 9:16 format dikhane ke liye.
+      </p>
+
+      <div class="grid-cards grid-3">
+        {site.videos.map((video) => (
+          <VideoCard video={video} />
+        ))}
+      </div>
+
+      <div class="section-cta">
+        <a href="/work" class="btn btn-outline">Saare samples</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Problem / offer -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2>{site.problemOffer.title}</h2>
+      <p class="section-intro">{site.problemOffer.offerText}</p>
+
+      <div class="grid-cards grid-3">
+        {site.problemOffer.cards.map((card) => (
+          <article class="offer-card">
+            <h3>{card.title}</h3>
+            <p class="small muted">{card.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Packages (3 cards, middle highlighted) -->
+  <section id="packages" class="section">
+    <div class="container">
+      <h2>Packages</h2>
+      <p class="section-intro">{site.notIncludedNote}</p>
+
+      <div class="grid-cards grid-3">
+        {homePackages.map((pkg) => (
+          <PackageCard pkg={pkg} />
+        ))}
+      </div>
+
+      <p class="extra-pack-note small muted">
+        {extraPackage && (
+          <>
+            Zyada volume chahiye? <strong>{extraPackage.name} ({extraPackage.priceDisplay} / {extraPackage.videoCount})</strong> bhi available hai —{' '}
+            <a href="/packages">saare packages dekho</a>.
+          </>
+        )}
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Process (4 steps) -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2>Kaam Kaise Hoga</h2>
+      <p class="section-intro">{site.owner.replyWindow}</p>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <!-- 7. About teaser -->
+  <section class="section">
+    <div class="container about-teaser">
+      <div class="about-photo-box">
+        <div class="photo-fallback" aria-hidden="true">
+          <span class="badge">Civilian Photo</span>
+          <span class="small muted">{site.owner.name}</span>
+        </div>
+        <img
+          src={site.owner.photo.src}
+          alt={site.owner.photo.alt}
+          width="320"
+          height="320"
+          loading="lazy"
+          class="about-photo"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <div class="about-copy">
+        <h2>{site.about.heading}</h2>
+        {site.about.introLines.map((line) => (
+          <p>{line}</p>
+        ))}
+        <div class="about-ctas">
+          <a href="/about" class="btn btn-outline">About Mukul</a>
+          <a
+            href={site.owner.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Instagram: {site.owner.instagram}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ (6 questions) -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <h2>Seedhe Sawaal (FAQ)</h2>
+      <FaqList />
+    </div>
+  </section>
+
+  <!-- 9. Final CTA -->
+  <section class="section final-cta-section">
+    <div class="container final-cta-box">
+      <h2>{site.finalCtaTitle}</h2>
+      <p class="muted">{site.owner.replyWindow}</p>
+      <div class="final-cta-buttons">
+        <WhatsAppButton
+          label={`${trialPkg.priceDisplay} ${site.heroPrimaryCta}`}
+          message={trialPkg.whatsappMessage}
+        />
+        <a href="/start" class="btn btn-outline">Brief form bharo</a>
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  /* Hero */
+  .hero-section {
+    padding-top: var(--space-5);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--color-ink-muted);
+    max-width: 56ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .trust-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .trust-chip {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .hero-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hero-video-caption {
+    text-align: center;
+    margin: 0;
+    max-width: 280px;
+  }
+
+  /* Section CTA */
+  .section-cta {
+    margin-top: var(--space-5);
+  }
+
+  /* Problem/Offer cards */
+  .offer-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+  }
+
+  .offer-card h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .offer-card p {
+    margin: 0;
+  }
+
+  /* Extra pack link */
+  .extra-pack-note {
+    margin-top: var(--space-4);
+    margin-bottom: 0;
+  }
+
+  /* About teaser */
+  .about-teaser {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .about-teaser {
+      grid-template-columns: 260px 1fr;
+    }
+  }
+
+  .about-photo-box {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-soft);
+    overflow: hidden;
+  }
+
+  .photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    text-align: center;
+    padding: var(--space-3);
+  }
+
+  .about-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  /* Final CTA */
+  .final-cta-box {
+    background-color: var(--color-surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-5);
+    text-align: center;
+  }
+
+  .final-cta-box h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .final-cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+</style>

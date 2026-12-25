@@ -473,7 +473,7 @@ export const site: SiteData = {
   },
 
   seoDefaults: {
-    defaultTitle: 'Mukul Anand Bharti — Hinglish AI UGC Ad Videos',
+    defaultTitle: 'Hindi AI UGC Ad Videos for Coaching Institutes - Mukul Anand Bharti',
     defaultDescription:
       'Coaching institutes aur local businesses ke liye honest Hindi/Hinglish AI UGC ad videos (hook + script + edit). WhatsApp-first. Fake testimonials nahi.',
     ogImage: '/og-default.png',
@@ -481,40 +481,40 @@ export const site: SiteData = {
 
   pagesMeta: {
     home: {
-      title: 'Mukul Anand Bharti — Hinglish AI UGC Ad Videos',
+      title: 'Hindi AI UGC Ad Videos for Coaching Institutes - Mukul Anand Bharti',
       description:
-        'Coaching aur local business ke liye Hindi/Hinglish AI UGC ad videos. Honest AI label, script approval pehle.',
+        'Coaching aur local business ke liye Hindi/Hinglish AI UGC ad videos — hook, script aur edit. Honest AI label, script approval pehle.',
     },
     work: {
-      title: 'Spec Work & Samples — Mukul Anand Bharti',
+      title: 'Hindi AI UGC Spec Samples & Reels - Mukul Anand Bharti',
       description:
-        'Fictional SPEC / SAMPLE Hindi/Hinglish AI UGC ad videos. Kisi real client ke liye nahi banaye gaye — style aur format dekhne ke liye.',
+        'Fictional SPEC / SAMPLE Hindi/Hinglish AI UGC ad videos. Kisi real client ke liye nahi banaye gaye — style, hook aur format dekhne ke liye.',
     },
     packages: {
-      title: 'Packages & Pricing — Mukul Anand Bharti',
+      title: 'AI UGC Video Ad Packages & Pricing - Mukul Anand Bharti',
       description:
-        '20–30s, 9:16, captions, script approval first, 1 revision. Ad management included nahi.',
+        '20–30s, 9:16 Hindi/Hinglish reels with captions, script approval first, aur 1 revision. Ad management included nahi hai.',
     },
     about: {
-      title: 'About — Mukul Anand Bharti',
+      title: 'About Mukul Anand Bharti - Hindi AI UGC Ad Videos',
       description:
-        'Honest beginner creator making Hindi/Hinglish AI UGC ad videos for local businesses in India. No fake testimonials or claims.',
+        'Jehanabad se building-in-public creator making honest Hindi/Hinglish AI UGC ad videos for local businesses. No fake testimonials or claims.',
     },
     start: {
-      title: 'Start a Project — Mukul Anand Bharti',
+      title: 'Start Your Hindi AI UGC Ad Video - Mukul Anand Bharti',
       description:
-        'Simple 6-field brief form jo WhatsApp par prefilled message ke saath khulta hai. Shaam ko reply, 24 ghante ke andar.',
+        'Ek video se shuru karo. WhatsApp-first ya 6-field brief form. Shaam ko reply, 24 ghante ke andar.',
     },
     privacy: {
-      title: 'Privacy Policy (Draft) — Mukul Anand Bharti',
-      description: 'Draft privacy policy for mukulanandbharti.in — review before publish.',
+      title: 'Privacy Policy (Draft) - Mukul Anand Bharti',
+      description: 'Draft privacy policy for mukulanandbharti.in — owner review before publish.',
     },
     terms: {
-      title: 'Terms of Service (Draft) — Mukul Anand Bharti',
-      description: 'Draft terms of service for mukulanandbharti.in — review before publish.',
+      title: 'Terms of Service (Draft) - Mukul Anand Bharti',
+      description: 'Draft terms of service for mukulanandbharti.in — owner review before publish.',
     },
     notFound: {
-      title: 'Page Not Found — Mukul Anand Bharti',
+      title: 'Page Not Found (404) - Mukul Anand Bharti',
       description: 'Yeh page nahi mila. Home ya WhatsApp par wapas jayein.',
     },
   },

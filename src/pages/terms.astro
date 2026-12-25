@@ -2,10 +2,89 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base title={site.pagesMeta.terms.title} description={site.pagesMeta.terms.description}>
+<!-- DRAFT - owner must review before publish -->
+<Base
+  title={site.pagesMeta.terms.title}
+  description={site.pagesMeta.terms.description}
+>
   <section class="section">
-    <div class="container">
-      <h1>{site.pagesMeta.terms.title}</h1>
+    <div class="container legal-doc">
+      <div class="notice-box">
+        <p><strong>{site.legalDraftNotice}</strong></p>
+      </div>
+
+      <h1>Terms of Service (Draft)</h1>
+      <p class="small muted">Last updated: [LAST_UPDATED_DATE]</p>
+
+      <h2>1. Services & Package Scope</h2>
+      <p>
+        {site.owner.name} coaching institutes aur local businesses ke liye Hindi/Hinglish AI UGC ad videos (hook, script, edit) banate hain:
+      </p>
+      <ul>
+        {site.packages.map((pkg) => (
+          <li>
+            <strong>{pkg.name} ({pkg.priceDisplay}):</strong> {pkg.videoCount}, {pkg.duration}, {pkg.format}, {pkg.captions}, {pkg.revisions}, delivery: {pkg.deliveryDays}.
+          </li>
+        ))}
+      </ul>
+
+      <h2>2. Script Approval Before Production</h2>
+      <p>
+        Video production shuru karne se pehle script approval liya jaata hai. Aapke OK karne ke baad hi video banta hai.
+      </p>
+
+      <h2>3. AI Disclosure & Spec Work</h2>
+      <p>
+        AI-generated content is labelled. Spec work is labelled. Hum fake testimonials, fake reviews, ya fake client claims nahi banate.
+      </p>
+
+      <h2>4. Usage Rights</h2>
+      <p>
+        Delivery aur final payment ke baad, client delivered video ko apne khud ke business ke organic aur paid promotion ke liye use kar sakta hai.
+      </p>
+
+      <h2>5. No Outcome Guarantee</h2>
+      <p>
+        Admissions, sales, leads, ya video viral hone ki koi guarantee nahi hai. Yeh service hook testing aur video creation ke liye hai, guaranteed results ke liye nahi.
+      </p>
+
+      <h2>6. Payment, GST & Refund Rule</h2>
+      <p>
+        <strong>Payment:</strong> Advance terms payment se pehle WhatsApp ya invoice par confirm kiye jaate hain.
+      </p>
+      <p>
+        <strong>GST:</strong> {site.owner.gstStatus}
+      </p>
+      <p>
+        <strong>Refund rule:</strong> [REFUND_RULE — I WILL CONFIRM]
+      </p>
+
+      <h2>7. What Is Not Included</h2>
+      <p>
+        Ad management (Meta/Google ads setup ya budget), social media posting, aur ad account handling is service mein included nahi hai.
+      </p>
+
+      <h2>8. Contact</h2>
+      <p>
+        {site.owner.name}, {site.owner.city}, India<br />
+        Email: <a href={`mailto:${site.owner.email}`}>{site.owner.email}</a>
+      </p>
     </div>
   </section>
 </Base>
+
+<style>
+  .legal-doc {
+    max-width: 72ch;
+  }
+
+  .legal-doc h2 {
+    margin-top: var(--space-5);
+    font-size: 1.25rem;
+  }
+
+  .legal-doc ul {
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-4);
+  }
+</style>

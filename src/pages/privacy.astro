@@ -2,10 +2,72 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base title={site.pagesMeta.privacy.title} description={site.pagesMeta.privacy.description}>
+<!-- DRAFT - owner must review before publish -->
+<Base
+  title={site.pagesMeta.privacy.title}
+  description={site.pagesMeta.privacy.description}
+>
   <section class="section">
-    <div class="container">
-      <h1>{site.pagesMeta.privacy.title}</h1>
+    <div class="container legal-doc">
+      <div class="notice-box">
+        <p><strong>{site.legalDraftNotice}</strong></p>
+      </div>
+
+      <h1>Privacy Policy (Draft)</h1>
+      <p class="small muted">Last updated: [LAST_UPDATED_DATE]</p>
+
+      <h2>1. Hum kya collect karte hain</h2>
+      <p>
+        Jab aap <code>/start</code> form bharte hain, yeh details collect hoti hain:
+      </p>
+      <ul>
+        <li>Name</li>
+        <li>WhatsApp number</li>
+        <li>Business type</li>
+        <li>City</li>
+        <li>Pack interest aur optional message</li>
+      </ul>
+
+      <h2>2. Kyun collect karte hain</h2>
+      <p>
+        Yeh details sirf aapki video enquiry ka reply dene aur brief samajhne ke liye use hoti hain. Hum aapka data kisi ko bechte ya share nahi karte.
+      </p>
+
+      <h2>3. Form provider & Analytics</h2>
+      <p>
+        <strong>Form handling:</strong> Agar aap backup form use karte hain, toh submission Web3Forms ke through bheja jaata hai (jab owner apni key setup kare).
+      </p>
+      <p>
+        <strong>Analytics:</strong> [ANALYTICS_STATUS — owner to confirm; abhi koi tracker/analytics installed nahi hai.]
+      </p>
+
+      <h2>4. Data delete kaise karwayein</h2>
+      <p>
+        Agar aap apni details delete karwana chahte hain, toh email karein:{' '}
+        <a href={`mailto:${site.owner.email}`}>{site.owner.email}</a>
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        {site.owner.name}, {site.owner.city}, India<br />
+        Email: <a href={`mailto:${site.owner.email}`}>{site.owner.email}</a>
+      </p>
     </div>
   </section>
 </Base>
+
+<style>
+  .legal-doc {
+    max-width: 72ch;
+  }
+
+  .legal-doc h2 {
+    margin-top: var(--space-5);
+    font-size: 1.25rem;
+  }
+
+  .legal-doc ul {
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-4);
+  }
+</style>

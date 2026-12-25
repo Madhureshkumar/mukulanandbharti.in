@@ -65,12 +65,19 @@ const structuredData = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {noIndex && <meta name="robots" content="noindex,follow" />}
 
-    <!-- Open Graph -->
+    <!-- Open Graph (replace public/og-default.png with [OG_IMAGE] 1200x630 before publish) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.owner.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Fonts: Poppins (headings) + Hind (body + Devanagari), max 2 families, 3 weights -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,0 +1,67 @@
+---
+import { site } from '../data/site';
+
+const sampleCount = site.videos.length;
+const packCount = site.packages.length;
+const faqCount = site.faqs.length;
+---
+
+<section class="proof-strip" aria-label="Honest disclosure">
+  <div class="container proof-inner">
+    <p class="proof-text">
+      <strong>Building in public:</strong> {site.honestyLine} {site.proofStripText}
+    </p>
+    <ul class="proof-stats" aria-label="Site facts">
+      <li><strong>{sampleCount}</strong> labelled spec samples</li>
+      <li><strong>{packCount}</strong> transparent packages</li>
+      <li><strong>{faqCount}</strong> seedhe FAQ answers</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof-strip {
+    background-color: var(--color-surface-soft);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+  }
+
+  .proof-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .proof-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .proof-text {
+    margin: 0;
+    font-size: 0.95rem;
+    max-width: 58ch;
+  }
+
+  .proof-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .proof-stats li {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.65rem;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { site } from '../data/site';
+---
+
+<ol class="process-grid">
+  {site.processSteps.map((step) => (
+    <li class="process-card">
+      <span class="step-num" aria-hidden="true">{step.stepNumber}</span>
+      <h3 class="step-title">{step.title}</h3>
+      <p class="step-desc small muted">{step.description}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .process-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .process-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .process-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+
+  .step-num {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-2);
+  }
+
+  .step-title {
+    font-size: 1.05rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .step-desc {
+    margin: 0;
+  }
+</style>
