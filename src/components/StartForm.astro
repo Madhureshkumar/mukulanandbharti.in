@@ -1,0 +1,297 @@
+---
+import { site } from '../data/site';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<div class="start-form-wrap">
+  <h2>{site.startForm.heading}</h2>
+  <p class="small muted">{site.startForm.intro}</p>
+
+  <form
+    id="brief-form"
+    class="brief-form"
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    data-wa-number={site.owner.whatsapp}
+    novalidate
+  >
+    <!-- Replace [WEB3FORMS_KEY] yourself in this file. Never share keys in chat. -->
+    <input type="hidden" name="access_key" value="[WEB3FORMS_KEY]" />
+    <input type="hidden" name="subject" value="New Video Brief — mukulanandbharti.in" />
+
+    <div class="field">
+      <label for="brief-name">Name <span class="req" aria-hidden="true">*</span></label>
+      <input
+        id="brief-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="brief-phone">WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+      <input
+        id="brief-phone"
+        name="whatsapp"
+        type="tel"
+        inputmode="numeric"
+        autocomplete="tel"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="brief-business">Business type <span class="req" aria-hidden="true">*</span></label>
+      <select id="brief-business" name="business_type" required>
+        <option value="">Select business type</option>
+        {site.startForm.businessTypes.map((type) => (
+          <option value={type}>{type}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="brief-city">City <span class="req" aria-hidden="true">*</span></label>
+      <input
+        id="brief-city"
+        name="city"
+        type="text"
+        autocomplete="address-level2"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="brief-pack">Pack interest <span class="req" aria-hidden="true">*</span></label>
+      <select id="brief-pack" name="pack" required>
+        <option value="">Select a pack</option>
+        {site.packages.map((pkg) => (
+          <option value={`${pkg.name} (${pkg.priceDisplay})`}>
+            {pkg.name} — {pkg.priceDisplay} ({pkg.videoCount})
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="brief-message">Message (optional)</label>
+      <textarea
+        id="brief-message"
+        name="message"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <p id="form-error" class="form-error small" role="alert" hidden></p>
+
+    <button type="submit" class="btn btn-accent btn-block">
+      Brief bhejein
+    </button>
+
+    <p class="form-key-note small muted">
+      Note: Form backup ke liye Web3Forms key owner khud <code>src/components/StartForm.astro</code> mein add karein.
+    </p>
+  </form>
+
+  <!-- Thank-you / fallback state -->
+  <div id="form-thanks" class="form-thanks" hidden aria-live="polite">
+    <h3>Shukriya! Brief mil gaya.</h3>
+    <p id="thanks-summary" class="small muted"></p>
+    <p class="small">{site.owner.replyWindow}</p>
+    <a
+      id="thanks-wa-link"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-wa btn-block"
+    >
+      WhatsApp par yeh brief bhejein
+    </a>
+  </div>
+
+  <div class="form-fallback">
+    <p class="small muted">{site.startForm.fallbackText}</p>
+    <WhatsAppButton
+      label="WhatsApp par baat karo"
+      message={site.defaultWhatsAppMessage}
+    />
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('brief-form');
+    const errorEl = document.getElementById('form-error');
+    const thanksEl = document.getElementById('form-thanks');
+    const summaryEl = document.getElementById('thanks-summary');
+    const waLinkEl = document.getElementById('thanks-wa-link');
+    if (!form) return;
+
+    function buildWaHref(rawNumber, message) {
+      const digits = String(rawNumber || '').replace(/\D/g, '');
+      const normalized = digits.length === 10 ? '91' + digits : digits;
+      return 'https://wa.me/' + normalized + '?text=' + encodeURIComponent(message);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('whatsapp') || '').trim();
+      const phoneDigits = phone.replace(/\D/g, '');
+      const business = String(data.get('business_type') || '').trim();
+      const city = String(data.get('city') || '').trim();
+      const pack = String(data.get('pack') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const accessKey = String(data.get('access_key') || '').trim();
+
+      if (!name || phoneDigits.length < 10 || !business || !city || !pack) {
+        if (errorEl) {
+          errorEl.textContent =
+            'Kripya saari required (*) details aur kam se kam 10 digit WhatsApp number bhariye.';
+          errorEl.hidden = false;
+        }
+        return;
+      }
+
+      const waMessage =
+        'Hi Mukul, mera naam ' + name + ' hai. ' +
+        'Business: ' + business + ', City: ' + city + '. ' +
+        'Pack: ' + pack + '. ' +
+        'WhatsApp: ' + phone +
+        (message ? '. Message: ' + message : '');
+
+      const waHref = buildWaHref(form.getAttribute('data-wa-number'), waMessage);
+      if (waLinkEl) waLinkEl.setAttribute('href', waHref);
+
+      // If Web3Forms key is not pasted yet, show clean ready state with WhatsApp fallback
+      if (!accessKey || accessKey.indexOf('[WEB3FORMS_KEY]') !== -1) {
+        if (summaryEl) {
+          summaryEl.textContent =
+            'Form key abhi setup nahi hai, isliye neeche green button tap karke apna ready brief WhatsApp par bhej dein.';
+        }
+        form.hidden = true;
+        if (thanksEl) thanksEl.hidden = false;
+        return;
+      }
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error('Network error');
+        if (summaryEl) {
+          summaryEl.textContent =
+            'Aapka brief submit ho gaya hai. Jaldi reply ke liye WhatsApp button bhi use kar sakte hain.';
+        }
+        form.hidden = true;
+        if (thanksEl) thanksEl.hidden = false;
+      } catch {
+        if (summaryEl) {
+          summaryEl.textContent =
+            'Form submit nahi ho paya. Neeche WhatsApp button se apna ready brief seedhe bhej dein.';
+        }
+        form.hidden = true;
+        if (thanksEl) thanksEl.hidden = false;
+      }
+    });
+  })();
+</script>
+
+<style>
+  .start-form-wrap {
+    max-width: 580px;
+  }
+
+  .brief-form {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .field label {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .req {
+    color: var(--color-accent-dark);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: var(--tap-min);
+    padding: 0.65rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink);
+    background-color: var(--bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .field textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .form-error {
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-accent-dark);
+    background-color: var(--color-surface-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .form-key-note {
+    margin: 0;
+  }
+
+  .form-thanks {
+    background-color: var(--color-surface);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    margin-top: var(--space-4);
+  }
+
+  .form-thanks h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .form-fallback {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .form-fallback p {
+    margin-bottom: var(--space-2);
+  }
+</style>

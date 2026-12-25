@@ -459,14 +459,15 @@ export const site: SiteData = {
   },
 
   startForm: {
-    heading: 'Apna Video Brief Bhejein',
-    intro: 'Neeche 6 simple details bhariye. Submit karte hi aapka ready message WhatsApp mein khul jayega.',
+    heading: 'Ya form bhar kar bhejein (backup)',
+    intro: '6 simple details bhariye. Form submit hone ke baad bhi WhatsApp option hamesha available hai.',
     businessTypes: [
-      'Coaching Institute',
-      'Local Shop / Retail',
-      'Gym / Fitness',
-      'Clinic / Salon / Service',
-      'Other Local Business',
+      'Coaching',
+      'Salon',
+      'Kirana-Cafe',
+      'Gym',
+      'Shop',
+      'Other',
     ],
     fallbackText: 'Form use nahi karna? Seedhe WhatsApp par message bhej dein:',
   },

@@ -1,11 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import StartForm from '../components/StartForm.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
 import { site } from '../data/site';
+
+const trialPkg = site.packages[0];
+const trialMessage = `Hi Mukul, mujhe ${trialPkg.priceDisplay} trial video chahiye. Mera business: ___ City: ___`;
 ---
-<Base title={site.pagesMeta.start.title} description={site.pagesMeta.start.description}>
+
+<Base
+  title={site.pagesMeta.start.title}
+  description={site.pagesMeta.start.description}
+>
+  <!-- 1 & 2. Headline + Primary WhatsApp button FIRST -->
+  <section class="section">
+    <div class="container start-hero">
+      <h1>Ek video se shuru karo.</h1>
+      <p class="section-intro">
+        Sabse seedha tareeka: WhatsApp par message bhej dein. {site.owner.replyWindow}
+      </p>
+      <WhatsAppButton
+        label={`${trialPkg.priceDisplay} Trial — WhatsApp par shuru karo`}
+        message={trialMessage}
+      />
+    </div>
+  </section>
+
+  <!-- 3. OR Backup Form (6 fields only) -->
+  <section class="section section-alt">
+    <div class="container">
+      <StartForm />
+    </div>
+  </section>
+
+  <!-- 4. "Aage kya hoga" 4 steps -->
   <section class="section">
     <div class="container">
-      <h1>{site.pagesMeta.start.title}</h1>
+      <h2>Aage kya hoga</h2>
+      <p class="section-intro">{site.owner.replyWindow}</p>
+      <ProcessSteps />
     </div>
   </section>
 </Base>
+
+<style>
+  .start-hero {
+    max-width: 68ch;
+  }
+</style>
