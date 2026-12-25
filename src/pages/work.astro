@@ -1,11 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site';
+
+const trialPkg = site.packages[0];
 ---
-<Base title={site.pagesMeta.work.title} description={site.pagesMeta.work.description}>
+
+<Base
+  title={site.pagesMeta.work.title}
+  description={site.pagesMeta.work.description}
+>
   <section class="section">
     <div class="container">
-      <h1>{site.pagesMeta.work.title}</h1>
+      <h1>{site.owner.name} — Hindi/Hinglish AI UGC Ads</h1>
+      <p class="section-intro">
+        Yeh sab spec/sample work hai - kisi client ke liye nahi banaya gaya. AI content labelled hai.
+      </p>
+
+      <div class="grid-cards grid-3">
+        {site.videos.map((video) => (
+          <VideoCard video={video} showExtended={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container work-cta">
+      <h2>Apne business ke liye ek sample hook try karein</h2>
+      <p class="muted">{site.owner.replyWindow}</p>
+      <WhatsAppButton
+        label={`${trialPkg.priceDisplay} ${site.heroPrimaryCta}`}
+        message={trialPkg.whatsappMessage}
+      />
     </div>
   </section>
 </Base>
+
+<style>
+  .work-cta {
+    text-align: center;
+  }
+
+  .work-cta h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .work-cta p {
+    margin-bottom: var(--space-4);
+  }
+</style>

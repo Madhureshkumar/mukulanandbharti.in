@@ -1,0 +1,325 @@
+---
+import type { VideoSample } from '../data/site';
+import { site } from '../data/site';
+
+interface Props {
+  video: VideoSample;
+  phoneFrame?: boolean;
+  showDetails?: boolean;
+  showExtended?: boolean;
+}
+
+const { video, phoneFrame = false, showDetails = true, showExtended = false } = Astro.props;
+const mappedPkg = site.packages.find((pkg) => pkg.id === video.mappedPackageId);
+---
+
+<article class:list={['video-card', { 'is-phone-frame': phoneFrame }]}>
+  <div class="video-stage" data-video-container>
+    <div class="poster-fallback" aria-hidden="true">
+      <span class="badge badge-accent">{video.niche}</span>
+      <span class="fallback-title">9:16 Spec Reel</span>
+      <span class="fallback-sub">{video.durationSec}s · Captions</span>
+    </div>
+
+    <img
+      src={video.posterSrc}
+      alt={video.alt}
+      width="720"
+      height="1280"
+      loading="lazy"
+      decoding="async"
+      class="poster-img"
+      onerror="this.style.display='none'"
+    />
+
+    <button
+      type="button"
+      class="play-btn"
+      data-play-video
+      data-src={video.videoSrc}
+      data-poster={video.posterSrc}
+      data-title={video.title}
+      aria-label={`Play sample video: ${video.title}`}
+    >
+      <span class="play-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6,4 20,12 6,20"></polygon>
+        </svg>
+      </span>
+      <span class="play-label">Play sample</span>
+    </button>
+
+    <div class="stage-badges">
+      <span class="stage-badge">{video.aiLabel}</span>
+    </div>
+  </div>
+
+  {showDetails && (
+    <div class="video-meta">
+      <p class="spec-label">{video.specLabel}</p>
+      <div class="meta-row">
+        <span class="badge">{video.niche}</span>
+        <span class="small muted">{video.durationSec}s · 9:16</span>
+      </div>
+      <h3 class="video-title">{video.title}</h3>
+      <p class="hook-line">
+        <strong>Hook:</strong> {video.hookLine}
+      </p>
+
+      {showExtended && (
+        <div class="extended-meta">
+          <p class="small"><strong>Script structure:</strong> {video.scriptStructure}</p>
+          <p class="small"><strong>Captions:</strong> {video.captionsNote}</p>
+          {mappedPkg && (
+            <p class="small">
+              <strong>Maps to:</strong>{' '}
+              <a href="/packages">{mappedPkg.name} ({mappedPkg.priceDisplay})</a>
+            </p>
+          )}
+
+          {video.hookVariants && video.hookVariants.length > 0 && (
+            <div class="hook-variants">
+              <p class="small"><strong>Hook variants (testing ideas):</strong></p>
+              <ul>
+                {video.hookVariants.map((variant) => (
+                  <li class="small muted">{variant}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )}
+</article>
+
+<script is:inline>
+  if (!window.__mabVideoInit) {
+    window.__mabVideoInit = true;
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-play-video]');
+      if (!btn) return;
+      const container = btn.closest('[data-video-container]');
+      if (!container) return;
+
+      const src = btn.getAttribute('data-src');
+      const poster = btn.getAttribute('data-poster');
+      const title = btn.getAttribute('data-title') || 'Sample video';
+
+      const video = document.createElement('video');
+      video.src = src;
+      if (poster) video.poster = poster;
+      video.controls = true;
+      video.preload = 'none';
+      video.playsInline = true;
+      video.setAttribute('aria-label', title);
+      video.className = 'loaded-video';
+
+      container.innerHTML = '';
+      container.appendChild(video);
+      video.play().catch(() => {
+        // If local MP4 placeholder isn't uploaded yet, show an honest message
+        const msg = document.createElement('div');
+        msg.className = 'video-missing-msg';
+        msg.textContent = 'Sample MP4 file abhi upload hona baaki hai. Poster preview ready hai.';
+        container.appendChild(msg);
+      });
+    });
+  }
+</script>
+
+<style>
+  .video-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video-card.is-phone-frame {
+    max-width: 290px;
+    width: 100%;
+    margin-inline: auto;
+    border: 6px solid var(--ink);
+    border-radius: 22px;
+    background-color: var(--ink);
+  }
+
+  .video-stage {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    background-color: var(--color-surface-soft);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .poster-fallback {
+    position: absolute;
+    inset: 0;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-2);
+    background-color: var(--color-surface-soft);
+    color: var(--ink);
+  }
+
+  .fallback-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .fallback-sub {
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+  }
+
+  .poster-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 96px;
+    min-height: 96px;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--ink);
+    background-color: rgba(255, 249, 242, 0.94);
+    color: var(--ink);
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .play-btn:hover {
+    background-color: var(--bg);
+    border-color: var(--accent);
+    color: var(--color-accent-dark);
+  }
+
+  .play-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .stage-badges {
+    position: absolute;
+    left: var(--space-2);
+    right: var(--space-2);
+    top: var(--space-2);
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    pointer-events: none;
+  }
+
+  .stage-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background-color: rgba(26, 21, 18, 0.88);
+    color: #fff9f2;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .loaded-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: var(--ink);
+  }
+
+  .video-missing-msg {
+    position: absolute;
+    inset: auto var(--space-3) var(--space-3) var(--space-3);
+    background-color: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .video-meta {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .spec-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-accent-dark);
+    margin: 0;
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .video-title {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .hook-line {
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .extended-meta {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+    margin-top: var(--space-1);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .extended-meta p {
+    margin: 0;
+  }
+
+  .hook-variants ul {
+    margin: var(--space-1) 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+</style>

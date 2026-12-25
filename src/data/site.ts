@@ -60,6 +60,10 @@ export interface VideoSample {
   title: string;
   niche: string;
   hookLine: string;
+  hookVariants?: string[];
+  scriptStructure: string;
+  captionsNote: string;
+  mappedPackageId: string;
   isFictional: boolean;
   specLabel: string;
   aiLabel: string;
@@ -88,22 +92,25 @@ export interface PageMeta {
 export interface SiteData {
   domain: string;
   tagline: string;
+  heroEyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;
   defaultWhatsAppMessage: string;
   honestyLine: string;
+  proofStripText: string;
   specLabel: string;
   aiLabel: string;
   notIncludedNote: string;
+  finalCtaTitle: string;
   legalDraftNotice: string;
   owner: OwnerInfo;
   navLinks: NavLink[];
   trustChips: TrustChip[];
   problemOffer: {
     title: string;
-    points: string[];
+    cards: { title: string; description: string }[];
     offerText: string;
   };
   packages: PackageItem[];
@@ -138,19 +145,24 @@ export const site: SiteData = {
   domain: 'https://mukulanandbharti.in',
   tagline: 'Hindi/Hinglish AI UGC Ad Videos — Hook, Script & Edit',
 
-  heroTitle: 'Coaching aur Local Business ke liye Seedhe Hinglish AI Ad Videos',
+  heroEyebrow: 'Hindi-first AI UGC Ads - Coaching & Local Businesses',
+  heroTitle:
+    'Aapke institute/business ke liye Hindi ad video - hook, script, edit, sab ek jagah.',
   heroSubtitle:
-    'Hook, script aur edit — sab simple Hindi/Hinglish mein. Fake testimonials nahi, guaranteed result ke jhoothe vaade nahi.',
-  heroPrimaryCta: 'WhatsApp par Trial Poochho',
-  heroSecondaryCta: 'Spec Samples Dekho',
+    'Main Mukul hoon. Camera-shy owners ke liye bina shoot ke, AI UGC-style reels banata hoon. Spec work labelled hai, AI content labelled hai - pehle sample dekho, phir trial lo.',
+  heroPrimaryCta: 'trial - WhatsApp',
+  heroSecondaryCta: 'Sample videos dekho',
   defaultWhatsAppMessage:
     'Hi Mukul, mujhe AI UGC ad video ke baare mein jaanna hai. Mera business: ___ City: ___',
 
   honestyLine: 'Har AI video par label hoga. Fake testimonial nahi banata.',
-  specLabel: 'SPEC / SAMPLE — kisi client ke liye nahi banaya gaya',
+  proofStripText:
+    'Abhi building-in-public phase hai: koi paid client claim ya fake review nahi. Sirf honest labelled samples aur clear scope.',
+  specLabel: 'SPEC / SAMPLE - kisi client ke liye nahi banaya gaya',
   aiLabel: 'AI-GENERATED VISUAL / VOICE',
   notIncludedNote:
-    'Ad management (Meta/Google ads chalana) included nahi hai. Sirf video banana included hai.',
+    'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
+  finalCtaTitle: 'Ek video se shuru karo. Pasand aaye toh pack lo.',
   legalDraftNotice:
     'REVIEW BEFORE PUBLISH — Yeh draft page hai. Publish karne se pehle owner check karein.',
 
@@ -184,12 +196,23 @@ export const site: SiteData = {
   ],
 
   problemOffer: {
-    title: 'Aam Problem aur Seedha Offer',
-    points: [
-      'Aaj kal local owners ke paas reel shoot karne ka time ya budget nahi hota.',
-      'Bina clear hook ke log pehle 2 second mein scroll kar dete hain.',
-      'Main aapko AI-assisted Hinglish UGC ad video banakar deta hoon — hook, script aur edit ke saath.',
-      'Isse aap alag-alag hooks test kar sakte hain. Main guaranteed admissions ya sales ka vaada nahi karta.',
+    title: 'Poster se admission nahi aata. Parents/students pehle reel dekhte hain.',
+    cards: [
+      {
+        title: 'Hook (pehle 3 second)',
+        description:
+          'Scroll rokne wali seedhi Hindi/Hinglish line taaki parents ya local customers video dekhein.',
+      },
+      {
+        title: 'Script (Hindi/Hinglish)',
+        description:
+          'Aapke offer ke hisaab se simple script. Production se pehle WhatsApp par approval milta hai.',
+      },
+      {
+        title: 'Edit (captions, CTA, 9:16)',
+        description:
+          '20–30 second vertical reel, burned-in captions, aur clear WhatsApp/call CTA ke saath.',
+      },
     ],
     offerText:
       'Pehle script aapko WhatsApp par approve ke liye bhejunga. Approval ke baad hi video production shuru hoga.',
@@ -216,11 +239,10 @@ export const site: SiteData = {
         '1 revision included',
         'Honest AI label har video par',
       ],
-      notIncluded: 'Ad management (Meta/Google ads chalana) included nahi hai. Sirf video banana included hai.',
+      notIncluded: 'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
       whatsappMessage:
-        'Hi Mukul, mujhe ₹1,499 trial video chahiye. Mera business: ___ City: ___',
-      isHighlighted: true,
-      badge: 'Best to test',
+        'Hi Mukul, mujhe Trial Pack (₹1,499 - 1 video) chahiye. Mera business: ___ City: ___',
+      isHighlighted: false,
     },
     {
       id: 'starter',
@@ -242,10 +264,11 @@ export const site: SiteData = {
         'Script approval production se pehle',
         '1 revision per video included',
       ],
-      notIncluded: 'Ad management (Meta/Google ads chalana) included nahi hai. Sirf video banana included hai.',
+      notIncluded: 'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
       whatsappMessage:
-        'Hi Mukul, mujhe ₹4,999 Starter Pack (3 videos) chahiye. Mera business: ___ City: ___',
-      isHighlighted: false,
+        'Hi Mukul, mujhe Starter Pack (₹4,999 - 3 videos) chahiye. Mera business: ___ City: ___',
+      isHighlighted: true,
+      badge: 'Sabse zyada value',
     },
     {
       id: 'monthly-8',
@@ -361,8 +384,16 @@ export const site: SiteData = {
       title: 'Coaching Batch Reminder (Placeholder)',
       niche: 'Coaching Institute',
       hookLine: '[HOOK_LINE_1 — e.g. Board exams se pehle sirf 60 din bache hain?]',
+      hookVariants: [
+        'Variant A: "Board exams se pehle sirf 60 din bache hain — revision shuru hua?"',
+        'Variant B: "Parents poochh rahe hain ki batch timing kya hai? Seedha jawaab suno."',
+        'Variant C: "Mock test ke bina prep adhoori hai — naya batch open hai."',
+      ],
+      scriptStructure: 'Hook -> Problem -> Proof/demo -> CTA',
+      captionsNote: 'Burned-in Hindi/Hinglish captions included.',
+      mappedPackageId: 'trial',
       isFictional: true,
-      specLabel: 'SPEC / SAMPLE — kisi client ke liye nahi banaya gaya',
+      specLabel: 'SPEC / SAMPLE - kisi client ke liye nahi banaya gaya',
       aiLabel: 'AI-generated visual/voice',
       durationSec: 25,
       posterSrc: '/images/posters/sample-1.jpg',
@@ -376,8 +407,11 @@ export const site: SiteData = {
       title: 'Local Gym Offer Hook (Placeholder)',
       niche: 'Local Gym / Fitness',
       hookLine: '[HOOK_LINE_2 — e.g. Is mahine gym join karne ka soch rahe ho?]',
+      scriptStructure: 'Hook -> Problem -> Proof/demo -> CTA',
+      captionsNote: 'Burned-in Hindi/Hinglish captions included.',
+      mappedPackageId: 'starter',
       isFictional: true,
-      specLabel: 'SPEC / SAMPLE — kisi client ke liye nahi banaya gaya',
+      specLabel: 'SPEC / SAMPLE - kisi client ke liye nahi banaya gaya',
       aiLabel: 'AI-generated visual/voice',
       durationSec: 24,
       posterSrc: '/images/posters/sample-2.jpg',
@@ -391,8 +425,11 @@ export const site: SiteData = {
       title: 'Local Shop / Clinic Info Ad (Placeholder)',
       niche: 'Local Business',
       hookLine: '[HOOK_LINE_3 — e.g. Apne area mein trusted service dhundh rahe ho?]',
+      scriptStructure: 'Hook -> Problem -> Proof/demo -> CTA',
+      captionsNote: 'Burned-in Hindi/Hinglish captions included.',
+      mappedPackageId: 'trial',
       isFictional: true,
-      specLabel: 'SPEC / SAMPLE — kisi client ke liye nahi banaya gaya',
+      specLabel: 'SPEC / SAMPLE - kisi client ke liye nahi banaya gaya',
       aiLabel: 'AI-generated visual/voice',
       durationSec: 26,
       posterSrc: '/images/posters/sample-3.jpg',
