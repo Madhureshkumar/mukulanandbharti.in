@@ -7,7 +7,7 @@
   /* Core palette (strictly from AGENTS.md) */
   --bg: #fff9f2;
   --ink: #1a1512;
-  --accent: #e8590c;
+  --accent: #c2410c;
 
   --color-bg: var(--bg);
   --color-surface: #ffffff;
@@ -16,7 +16,7 @@
   --color-ink-muted: #4f4640;
   --color-border: #e2d5c7;
   --color-accent: var(--accent);
-  --color-accent-dark: #c94806;
+  --color-accent-dark: #9a3412;
 
   /* WhatsApp green — ONLY use on WhatsApp buttons */
   --color-wa: #15803d;

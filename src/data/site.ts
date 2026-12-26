@@ -164,21 +164,21 @@ export const site: SiteData = {
     'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
   finalCtaTitle: 'Ek video se shuru karo. Pasand aaye toh pack lo.',
   legalDraftNotice:
-    'REVIEW BEFORE PUBLISH — Yeh draft page hai. Publish karne se pehle owner check karein.',
+    'Yeh page jaankari ke liye hai — final terms WhatsApp par confirm honge.',
 
   owner: {
     name: 'Mukul Anand Bharti',
     city: 'Jehanabad',
     whatsapp: '917739800821',
     whatsappDisplay: '+91 77398 00821',
-    instagram: '@mukulanadbharti',
-    instagramUrl: 'https://instagram.com/mukulanadbharti',
+    instagram: '@iam_mukulanandbharti',
+    instagramUrl: 'https://instagram.com/iam_mukulanandbharti',
     email: 'mukulkumarjhd@gmail.com',
-    gstStatus: '[GST_STATUS — e.g. GST not registered yet]',
+    gstStatus: 'GST registered nahi hai abhi — invoice/terms WhatsApp par clear honge',
     replyWindow: 'Shaam ko reply — 24 ghante ke andar.',
     photo: {
       src: '/images/owner-civilian.jpg',
-      alt: 'Mukul Anand Bharti — civilian clothes mein portrait photo [OWNER_PHOTO]',
+      alt: 'Mukul Anand Bharti — portrait photo',
     },
   },
 
@@ -267,8 +267,7 @@ export const site: SiteData = {
       notIncluded: 'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
       whatsappMessage:
         'Hi Mukul, mujhe Starter Pack (₹4,999 - 3 videos) chahiye. Mera business: ___ City: ___',
-      isHighlighted: true,
-      badge: 'Sabse zyada value',
+      isHighlighted: false,
     },
     {
       id: 'monthly-8',
@@ -293,7 +292,8 @@ export const site: SiteData = {
       notIncluded: 'Ad management (Meta/Google ads chalana) included nahi hai. Sirf video banana included hai.',
       whatsappMessage:
         'Hi Mukul, mujhe ₹9,999 Monthly Pack (8 videos) chahiye. Mera business: ___ City: ___',
-      isHighlighted: false,
+      isHighlighted: true,
+      badge: 'Sabse zyada value',
     },
     {
       id: 'monthly-12',
@@ -369,7 +369,7 @@ export const site: SiteData = {
     {
       question: 'Payment kaise hoga?',
       answer:
-        '[PAYMENT_METHOD — e.g. UPI / bank transfer details WhatsApp par share ki jayengi]. Kaam shuru karne se pehle payment terms WhatsApp par clear rakhe jaate hain.',
+        'UPI / bank transfer details WhatsApp par share ki jayengi. Kaam shuru karne se pehle payment terms WhatsApp par clear rakhe jaate hain.',
     },
     {
       question: 'Admission ya sales ki guarantee milegi kya?',
@@ -381,9 +381,9 @@ export const site: SiteData = {
   videos: [
     {
       id: 'sample-1',
-      title: 'Coaching Batch Reminder (Placeholder)',
+      title: 'Coaching Batch Reminder — Spec Sample',
       niche: 'Coaching Institute',
-      hookLine: '[HOOK_LINE_1 — e.g. Board exams se pehle sirf 60 din bache hain?]',
+      hookLine: 'Board exams se pehle sirf 60 din bache hain?',
       hookVariants: [
         'Variant A: "Board exams se pehle sirf 60 din bache hain — revision shuru hua?"',
         'Variant B: "Parents poochh rahe hain ki batch timing kya hai? Seedha jawaab suno."',
@@ -404,9 +404,9 @@ export const site: SiteData = {
     },
     {
       id: 'sample-2',
-      title: 'Local Gym Offer Hook (Placeholder)',
+      title: 'Local Gym Offer Hook — Spec Sample',
       niche: 'Local Gym / Fitness',
-      hookLine: '[HOOK_LINE_2 — e.g. Is mahine gym join karne ka soch rahe ho?]',
+      hookLine: 'Is mahine gym join karne ka soch rahe ho?',
       scriptStructure: 'Hook -> Problem -> Proof/demo -> CTA',
       captionsNote: 'Burned-in Hindi/Hinglish captions included.',
       mappedPackageId: 'starter',
@@ -422,9 +422,9 @@ export const site: SiteData = {
     },
     {
       id: 'sample-3',
-      title: 'Local Shop / Clinic Info Ad (Placeholder)',
+      title: 'Local Shop / Clinic Info Ad — Spec Sample',
       niche: 'Local Business',
-      hookLine: '[HOOK_LINE_3 — e.g. Apne area mein trusted service dhundh rahe ho?]',
+      hookLine: 'Apne area mein trusted service dhundh rahe ho?',
       scriptStructure: 'Hook -> Problem -> Proof/demo -> CTA',
       captionsNote: 'Burned-in Hindi/Hinglish captions included.',
       mappedPackageId: 'trial',
