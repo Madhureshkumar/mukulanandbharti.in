@@ -201,8 +201,24 @@ a:hover {
 /* Grid utilities */
 .grid-cards {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+}
+
+.grid-cards > *,
+.hero-grid > *,
+.about-teaser > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+li,
+a {
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 640px) {

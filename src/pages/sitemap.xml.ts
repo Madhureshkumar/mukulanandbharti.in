@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const urls = routes
     .map((path) => {
       const loc = new URL(path, site.domain).toString();
-      return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>2026-12-27</lastmod>\n  </url>`;
     })
     .join('\n');
 

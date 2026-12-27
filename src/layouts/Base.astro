@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   noIndex?: boolean;
+  faqSchema?: boolean;
 }
 
 const {
@@ -17,19 +18,44 @@ const {
   description = site.seoDefaults.defaultDescription,
   ogImage = site.seoDefaults.ogImage,
   noIndex = false,
+  faqSchema = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, site.domain).toString();
 const ogImageUrl = new URL(ogImage, site.domain).toString();
 
+const personId = `${site.domain}/#person`;
+const serviceId = `${site.domain}/#service`;
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': `${site.domain}/#website`,
+      url: site.domain,
+      name: `${site.owner.name} — Hindi AI UGC Video Ad Service`,
+      description: site.seoDefaults.defaultDescription,
+      inLanguage: ['en-IN', 'hi-IN'],
+      publisher: { '@id': personId },
+    },
+    {
       '@type': 'Person',
+      '@id': personId,
       name: site.owner.name,
       url: site.domain,
       email: `mailto:${site.owner.email}`,
+      jobTitle: 'Hindi AI UGC video ad creator',
+      description:
+        'Building-in-public creator making honest, labelled Hindi/Hinglish AI UGC ad videos for coaching institutes, gyms, cafes and local businesses in India. No fake testimonials or result guarantees.',
+      knowsAbout: [
+        'Hindi AI UGC ad videos',
+        'Video ads for local businesses in India',
+        'Coaching institute admission ad reels',
+        'Gym trial offer ad reels',
+        'Instagram Reels and Meta ad creative',
+        'Hinglish ad hooks and scripts',
+      ],
       sameAs: [site.owner.instagramUrl],
       address: {
         '@type': 'PostalAddress',
@@ -39,17 +65,66 @@ const structuredData = {
     },
     {
       '@type': 'ProfessionalService',
-      name: site.owner.name,
+      '@id': serviceId,
+      name: `${site.owner.name} — Hindi AI UGC Video Ad Service`,
       description: site.tagline,
       url: site.domain,
-      areaServed: 'IN',
+      founder: { '@id': personId },
+      areaServed: { '@type': 'Country', name: 'India' },
+      availableLanguage: ['hi', 'en'],
       email: site.owner.email,
+      telephone: `+${site.owner.whatsapp}`,
+      priceRange: '₹1,499–₹14,999',
+      sameAs: [site.owner.instagramUrl],
       address: {
         '@type': 'PostalAddress',
         addressLocality: site.owner.city,
         addressCountry: 'IN',
       },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Hindi AI UGC video ad packages',
+        itemListElement: site.packages.map((pkg) => ({
+          '@type': 'Offer',
+          name: `${pkg.name} — ${pkg.videoCount} Hindi AI UGC ad video`,
+          description: pkg.includes.join('; '),
+          price: pkg.priceInr,
+          priceCurrency: 'INR',
+          url: `${site.domain}/packages`,
+          availability: 'https://schema.org/InStock',
+        })),
+      },
     },
+    {
+      '@type': 'Service',
+      name: 'Hindi AI UGC video ad service for local businesses in India',
+      serviceType: 'AI UGC video ad creation (hook, script, edit, captions)',
+      provider: { '@id': serviceId },
+      areaServed: { '@type': 'Country', name: 'India' },
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'Coaching institutes, gyms, cafes, salons, clinics and local shops in India',
+      },
+      offers: site.packages.map((pkg) => ({
+        '@type': 'Offer',
+        name: pkg.name,
+        price: pkg.priceInr,
+        priceCurrency: 'INR',
+        url: `${site.domain}/packages`,
+      })),
+    },
+    ...(faqSchema
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: site.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -61,23 +136,47 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.owner.name} />
+    <meta name="theme-color" content="#fff9f2" />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en-IN" href={canonicalUrl} />
+    <link rel="alternate" hreflang="hi-IN" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {noIndex && <meta name="robots" content="noindex,follow" />}
+    {
+      noIndex ? (
+        <meta name="robots" content="noindex,follow" />
+      ) : (
+        <meta
+          name="robots"
+          content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+        />
+      )
+    }
 
-    <!-- Open Graph (replace public/og-default.png with [OG_IMAGE] 1200x630 before publish) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.owner.name} />
+    <meta property="og:site_name" content={`${site.owner.name} — Hindi AI UGC Video Ads`} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Hindi AI UGC video ad service for local businesses in India — Mukul Anand Bharti"
+    />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta
+      name="twitter:image:alt"
+      content="Hindi AI UGC video ad service for local businesses in India — Mukul Anand Bharti"
+    />
 
     <!-- Fonts: Poppins (headings) + Hind (body + Devanagari), max 2 families, 3 weights -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

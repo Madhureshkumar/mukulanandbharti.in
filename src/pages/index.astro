@@ -17,6 +17,7 @@ const extraPackage = site.packages[3];
 <Base
   title={site.pagesMeta.home.title}
   description={site.pagesMeta.home.description}
+  faqSchema={true}
 >
   <!-- 1. Hero -->
   <section class="section hero-section">
@@ -54,7 +55,7 @@ const extraPackage = site.packages[3];
   <!-- 3. Work preview (3 spec videos) -->
   <section id="work" class="section">
     <div class="container">
-      <h2>Spec Sample Videos</h2>
+      <h2>Hindi AI UGC Ad Video Samples — Coaching, Gym aur Local Business</h2>
       <p class="section-intro">
         Neeche saare samples fictional businesses ke liye banaye gaye hain — sirf hook, script aur 9:16 format dikhane ke liye.
       </p>
@@ -66,7 +67,7 @@ const extraPackage = site.packages[3];
       </div>
 
       <div class="section-cta">
-        <a href="/work" class="btn btn-outline">Saare samples</a>
+        <a href="/work" class="btn btn-outline">Saare sample reels dekho</a>
       </div>
     </div>
   </section>
@@ -88,10 +89,32 @@ const extraPackage = site.packages[3];
     </div>
   </section>
 
+  <!-- 4b. Services by business type (search-intent section) -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2>{site.serviceSections.heading}</h2>
+      <p class="section-intro">{site.serviceSections.intro}</p>
+
+      <div class="grid-cards grid-3">
+        {site.serviceSections.cards.map((card) => (
+          <article class="offer-card">
+            <h3>{card.title}</h3>
+            <p class="small muted">{card.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="extra-pack-note small muted">
+        Pehle <a href="/work">sample reels</a> dekho, phir <a href="/packages">video ad packages aur price</a>{' '}
+        check karo — ya seedha <a href="/start">WhatsApp brief</a> bhej do.
+      </p>
+    </div>
+  </section>
+
   <!-- 5. Packages (3 cards, middle highlighted) -->
   <section id="packages" class="section">
     <div class="container">
-      <h2>Packages</h2>
+      <h2>Hindi Video Ad Packages aur Price — ₹1,499 Trial se Shuru</h2>
       <p class="section-intro">{site.notIncludedNote}</p>
 
       <div class="grid-cards grid-3">
@@ -114,7 +137,7 @@ const extraPackage = site.packages[3];
   <!-- 6. Process (4 steps) -->
   <section class="section section-alt">
     <div class="container">
-      <h2>Kaam Kaise Hoga</h2>
+      <h2>Video Ad Kaise Banega — WhatsApp Brief se Delivery Tak</h2>
       <p class="section-intro">{site.owner.replyWindow}</p>
       <ProcessSteps />
     </div>
@@ -162,7 +185,7 @@ const extraPackage = site.packages[3];
   <!-- 8. FAQ (6 questions) -->
   <section id="faq" class="section section-alt">
     <div class="container">
-      <h2>Seedhe Sawaal (FAQ)</h2>
+      <h2>AI UGC Ad ke Baare Mein Seedhe Sawaal (FAQ)</h2>
       <FaqList />
     </div>
   </section>

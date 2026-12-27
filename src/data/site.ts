@@ -115,6 +115,11 @@ export interface SiteData {
     cards: { title: string; description: string }[];
     offerText: string;
   };
+  serviceSections: {
+    heading: string;
+    intro: string;
+    cards: { title: string; description: string }[];
+  };
   packages: PackageItem[];
   processSteps: ProcessStep[];
   faqs: FaqItem[];
@@ -145,13 +150,13 @@ export interface SiteData {
 
 export const site: SiteData = {
   domain: 'https://mukulanandbharti.in',
-  tagline: 'Hindi/Hinglish AI UGC Ad Videos — Hook, Script & Edit',
+  tagline: 'Hindi AI UGC Video Ad Service for Local Businesses in India — Hook, Script & Edit',
 
-  heroEyebrow: 'Hindi-first AI UGC Ads - Coaching & Local Businesses',
+  heroEyebrow: 'Hindi AI UGC Video Ad Service — Coaching, Gym & Local Businesses, India',
   heroTitle:
-    'Aapke institute/business ke liye Hindi ad video - hook, script, edit, sab ek jagah.',
+    'Hindi video ad service for local businesses — coaching, gym aur dukaan ke liye AI UGC reels.',
   heroSubtitle:
-    'Main Mukul hoon. Camera-shy owners ke liye bina shoot ke, AI UGC-style reels banata hoon. Spec work labelled hai, AI content labelled hai - pehle sample dekho, phir trial lo.',
+    'Main Mukul Anand Bharti hoon. India bhar ke coaching institutes, gyms, cafes aur local shops ke liye bina shoot ke Hindi/Hinglish AI UGC ad videos banata hoon — hook, script aur edit ke saath. Instagram Reels, Meta ads, YouTube Shorts aur WhatsApp Status ke liye 9:16 format. Spec samples labelled hain, AI content labelled hai — pehle sample dekho, phir ₹1,499 trial lo.',
   heroPrimaryCta: 'trial - WhatsApp',
   heroSecondaryCta: 'Sample videos dekho',
   defaultWhatsAppMessage:
@@ -180,7 +185,7 @@ export const site: SiteData = {
     replyWindow: 'Shaam ko reply — 24 ghante ke andar.',
     photo: {
       src: '/images/owner-civilian.jpg',
-      alt: 'Mukul Anand Bharti — portrait photo',
+      alt: 'Mukul Anand Bharti — Hindi AI UGC video ad creator for local businesses in India',
     },
   },
 
@@ -218,6 +223,34 @@ export const site: SiteData = {
     ],
     offerText:
       'Pehle script aapko WhatsApp par approve ke liye bhejunga. Approval ke baad hi video production shuru hoga.',
+  },
+
+  serviceSections: {
+    heading: 'Kis business ke liye Hindi video ad ban sakta hai?',
+    intro:
+      'AI UGC ad matlab: bina camera shoot ke, AI visual/voice ke saath bana short ad video jo real customer ki language — Hindi ya Hinglish — mein baat karta hai. Presenter real customer nahi hota aur har video par AI label lagta hai; fake testimonial kabhi nahi. Yeh done-for-you video ad service hai, koi DIY ads creation tool nahi — script main likhta hoon, aap approve karte hain, phir video banta hai.',
+    cards: [
+      {
+        title: 'Coaching institute admission ad video',
+        description:
+          'Demo class, batch start ya subject-wise problem par Hindi ad reel jo parents aur students ko pehle 3 second mein roke. Rank ya result ki koi guarantee wala claim nahi — sirf saaf offer aur demo-class CTA.',
+      },
+      {
+        title: 'Gym trial offer ad reel',
+        description:
+          'Beginner ke pehle din, trial workout aur equipment/space dikhane wali cinematic gym reel. Transformation ya weight-loss ka jhootha claim nahi — jo facility sach hai, wahi dikhega.',
+      },
+      {
+        title: 'Cafe, salon aur restaurant promo video',
+        description:
+          'Menu item, offer ya nayi service ke liye craving/feeling wali short promo reel — Instagram aur WhatsApp Status dono par chalegi. Photo se video ad banana bhi possible hai.',
+      },
+      {
+        title: 'Local shop aur clinic ke liye Instagram reel ad',
+        description:
+          'Dukaan ke liye video ad, clinic ki service info reel, ya WhatsApp par bhejne layak offer video. Business ka naam, city aur offer batao — Hinglish script approval ke baad video ready.',
+      },
+    ],
   },
 
   packages: [
@@ -348,6 +381,26 @@ export const site: SiteData = {
   ],
 
   faqs: [
+    {
+      question: 'AI UGC ad kya hota hai? Kya presenter real customer hai?',
+      answer:
+        'AI UGC ad ek short ad video hai jo bina shoot ke AI visual/voice se banta hai, Hindi ya Hinglish mein. Presenter real customer nahi hota, isliye har video par saaf AI label lagta hai. Fake testimonial ya fake review kabhi nahi banata — sirf aapke offer ko saaf tareeke se samjhaya jata hai.',
+    },
+    {
+      question: 'Ek Hindi video ad ki price kitni hai? ₹1,499 mein kya milega?',
+      answer:
+        'Trial Pack ₹1,499 mein 1 Hindi/Hinglish AI UGC ad video (20–30 second, 9:16) milta hai — hook, script, edit, captions aur thumbnail ke saath. Script pehle aap approve karte hain, 1 revision included hai. Starter Pack ₹4,999 mein 3 videos aur Monthly Pack ₹9,999 mein 8 videos hain.',
+    },
+    {
+      question: 'Video banwane ke liye mujhe kya bhejna hoga?',
+      answer:
+        'Bas business type, city, offer aur WhatsApp number. Agar hai toh shop ki photo, logo ya menu/price list bhej dein — photo se video ad bhi ban sakta hai. Script main likhunga; aapko camera ke saamne aane ki zaroorat nahi hai.',
+    },
+    {
+      question: 'Kya aap ad chalate (run/manage) bhi ho, ya sirf video banate ho?',
+      answer:
+        'Sirf video banana included hai — hook, script, edit, captions, thumbnail. Meta/Google par ad chalana (media buying/ad management) included nahi hai. Video Instagram Reels, Meta ad creative, YouTube Shorts aur WhatsApp Status — sab par use ho sakta hai.',
+    },
     {
       question: 'AI video chalega kya? Label lagega?',
       answer:
@@ -484,37 +537,37 @@ export const site: SiteData = {
   },
 
   seoDefaults: {
-    defaultTitle: 'Hindi AI UGC Ad Videos for Coaching Institutes - Mukul Anand Bharti',
+    defaultTitle: 'Hindi AI UGC Video Ad Service for Local Businesses in India | Mukul Anand Bharti',
     defaultDescription:
-      'Coaching institutes aur local businesses ke liye honest Hindi/Hinglish AI UGC ad videos (hook + script + edit). WhatsApp-first. Fake testimonials nahi.',
-    ogImage: '/og-default.png',
+      'Coaching, gym, cafe aur local shop ke liye Hindi AI UGC video ads — hook, script, edit. Trial ₹1,499 se. Honest AI label, fake testimonial nahi.',
+    ogImage: '/og-default.svg',
   },
 
   pagesMeta: {
     home: {
-      title: 'Hindi AI UGC Ad Videos for Coaching Institutes - Mukul Anand Bharti',
+      title: 'Hindi AI UGC Video Ad Service for Local Businesses in India | Mukul Anand Bharti',
       description:
-        'Coaching aur local business ke liye Hindi/Hinglish AI UGC ad videos — hook, script aur edit. Honest AI label, script approval pehle.',
+        'Coaching institute, gym, cafe aur dukaan ke liye Hindi/Hinglish AI UGC ad videos — hook, script, edit, captions. Trial video ₹1,499, script approval pehle, honest AI label.',
     },
     work: {
-      title: 'Hindi AI UGC Spec Samples & Reels - Mukul Anand Bharti',
+      title: 'Hindi AI UGC Ad Video Samples — Coaching, Gym & Local Business | Mukul Anand Bharti',
       description:
-        'Fictional SPEC / SAMPLE Hindi/Hinglish AI UGC ad videos. Kisi real client ke liye nahi banaye gaye — style, hook aur format dekhne ke liye.',
+        'Coaching demo class aur gym trial workout ke labelled sample reels dekho. Fictional businesses ke liye banaye gaye Hindi AI UGC ad samples — hook, script aur 9:16 format samajhne ke liye.',
     },
     packages: {
-      title: 'AI UGC Video Ad Packages & Pricing - Mukul Anand Bharti',
+      title: 'Hindi Video Ad Packages & Price — ₹1,499 Trial se Shuru | Mukul Anand Bharti',
       description:
-        '20–30s, 9:16 Hindi/Hinglish reels with captions, script approval first, aur 1 revision. Ad management included nahi hai.',
+        'AI UGC ad price in India: Trial ₹1,499 (1 video), Starter ₹4,999 (3 videos), Monthly ₹9,999 (8 videos). 20–30s Hindi/Hinglish reels, captions, script approval, 1 revision.',
     },
     about: {
-      title: 'About Mukul Anand Bharti - Hindi AI UGC Ad Videos',
+      title: 'About Mukul Anand Bharti — Hindi AI UGC Video Ad Creator, India',
       description:
-        'Jehanabad se building-in-public creator making honest Hindi/Hinglish AI UGC ad videos for local businesses. No fake testimonials or claims.',
+        'Mukul Anand Bharti — Jehanabad, Bihar se building-in-public creator jo India ke local businesses ke liye honest Hindi/Hinglish AI UGC ad videos banata hai. No fake testimonials, no fake claims.',
     },
     start: {
-      title: 'Start Your Hindi AI UGC Ad Video - Mukul Anand Bharti',
+      title: 'Apna Hindi Video Ad Shuru Karo — WhatsApp Brief | Mukul Anand Bharti',
       description:
-        'Ek video se shuru karo. WhatsApp-first ya 6-field brief form. Shaam ko reply, 24 ghante ke andar.',
+        'Business ke liye reel banwana hai? WhatsApp par business type, city aur offer batao — ya chhota brief form bharo. Shaam ko reply, 24 ghante ke andar.',
     },
     privacy: {
       title: 'Privacy Policy (Draft) - Mukul Anand Bharti',
