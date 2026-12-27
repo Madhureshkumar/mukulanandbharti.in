@@ -37,6 +37,8 @@ const mappedPkg = site.packages.find((pkg) => pkg.id === video.mappedPackageId);
       class="play-btn"
       data-play-video
       data-src={video.videoSrc}
+      data-chunk-base={video.videoChunkBase}
+      data-chunks={video.videoChunks}
       data-poster={video.posterSrc}
       data-title={video.title}
       aria-label={`Play sample video: ${video.title}`}
@@ -96,34 +98,63 @@ const mappedPkg = site.packages.find((pkg) => pkg.id === video.mappedPackageId);
 <script is:inline>
   if (!window.__mabVideoInit) {
     window.__mabVideoInit = true;
-    document.addEventListener('click', (event) => {
+    document.addEventListener('click', async (event) => {
       const btn = event.target.closest('[data-play-video]');
       if (!btn) return;
       const container = btn.closest('[data-video-container]');
       if (!container) return;
 
       const src = btn.getAttribute('data-src');
+      const chunkBase = btn.getAttribute('data-chunk-base');
+      const chunkCount = parseInt(btn.getAttribute('data-chunks') || '0', 10);
       const poster = btn.getAttribute('data-poster');
       const title = btn.getAttribute('data-title') || 'Sample video';
 
       const video = document.createElement('video');
-      video.src = src;
       if (poster) video.poster = poster;
       video.controls = true;
-      video.preload = 'none';
       video.playsInline = true;
       video.setAttribute('aria-label', title);
       video.className = 'loaded-video';
 
       container.innerHTML = '';
       container.appendChild(video);
-      video.play().catch(() => {
-        // If local MP4 placeholder isn't uploaded yet, show an honest message
+
+      const showError = () => {
         const msg = document.createElement('div');
         msg.className = 'video-missing-msg';
-        msg.textContent = 'Sample MP4 file abhi upload hona baaki hai. Poster preview ready hai.';
+        msg.textContent = 'Sample load nahi ho paya. Page refresh karke dekho.';
         container.appendChild(msg);
-      });
+      };
+
+      try {
+        if (chunkBase && chunkCount > 0) {
+          // MP4 stored as base64 text chunks (deploy connector pushes UTF-8 only)
+          const loading = document.createElement('div');
+          loading.className = 'video-missing-msg';
+          loading.textContent = 'Sample load ho raha hai…';
+          container.appendChild(loading);
+          const parts = await Promise.all(
+            Array.from({ length: chunkCount }, (_, i) =>
+              fetch(`${chunkBase}.part-${String(i).padStart(2, '0')}.txt`).then((r) => {
+                if (!r.ok) throw new Error('chunk fetch failed');
+                return r.text();
+              })
+            )
+          );
+          const clean = parts.join('').replace(/\s+/g, '');
+          const bin = atob(clean);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          video.src = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+          loading.remove();
+        } else {
+          video.src = src;
+        }
+        await video.play();
+      } catch (e) {
+        showError();
+      }
     });
   }
 </script>
