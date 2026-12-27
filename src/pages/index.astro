@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import VideoCard from '../components/VideoCard.astro';
+import HeroReel from '../components/HeroReel.astro';
 import PackageCard from '../components/PackageCard.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import FaqList from '../components/FaqList.astro';
 import { site } from '../data/site';
 
 const trialPkg = site.packages[0];
-const heroVideo = site.videos[0];
 const homePackages = site.packages.slice(0, 3);
 const extraPackage = site.packages[3];
 ---
@@ -42,8 +42,8 @@ const extraPackage = site.packages[3];
       </div>
 
       <div class="hero-media">
-        <VideoCard video={heroVideo} phoneFrame={true} showDetails={false} />
-        <p class="hero-video-caption small muted">{heroVideo.specLabel}</p>
+        <HeroReel />
+        <p class="hero-video-caption small muted">Hindi reels jo customer ko pehle 3 second mein rokein.</p>
       </div>
     </div>
   </section>
