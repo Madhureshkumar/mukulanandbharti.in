@@ -285,7 +285,9 @@ const mappedPkg = site.packages.find((pkg) => pkg.id === video.mappedPackageId);
     border-radius: var(--radius-sm);
   }
 
-  .loaded-video {
+  /* :global — video/loading elements are created in JS, so Astro scoped
+     styles (data-astro-cid) would not match them */
+  :global(.loaded-video) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -295,7 +297,9 @@ const mappedPkg = site.packages.find((pkg) => pkg.id === video.mappedPackageId);
     background-color: var(--ink);
   }
 
-  .video-missing-msg {
+  :global(.video-missing-msg) {
+    z-index: 3;
+    pointer-events: none;
     position: absolute;
     left: var(--space-3);
     right: var(--space-3);
