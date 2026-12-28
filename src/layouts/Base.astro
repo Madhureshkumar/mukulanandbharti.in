@@ -119,6 +119,14 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="msvalidate.01" content="35DE0B83C74E1C9C707453AADB741E82" />
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FE30E3B8NP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FE30E3B8NP');
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.owner.name} />
