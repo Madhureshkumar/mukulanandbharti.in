@@ -544,7 +544,7 @@ export const site: SiteData = {
     defaultTitle: 'Hindi AI UGC Video Ad Service for Local Businesses in India | Mukul Anand Bharti',
     defaultDescription:
       'Coaching, gym, cafe aur local shop ke liye Hindi AI UGC video ads — hook, script, edit. Trial ₹1,499 se. Honest AI label, fake testimonial nahi.',
-    ogImage: '/og-default.svg',
+    ogImage: '/og-default.png',
   },
 
   pagesMeta: {

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { site } from '../../data/site';
+const faqs = [{q:'Salon reel ke liye kya bhejna hoga?',a:'Salon aur kaam ki 6-8 saaf photos, offer ki detail aur booking number. Script approval ke baad hi production hota hai.'},{q:'Keemat kitni hai?',a:'Trial reel ₹1,499 se shuru hai. Pasand aaye toh monthly pack le sakte hain.'},{q:'Kya booking ki guarantee milti hai?',a:'Nahi. Reel enquiry laata hai, booking aapke jawab aur kaam ki quality se hoti hai.'}];
+const schema = { '@context':'https://schema.org','@graph':[
+ {'@type':'Article',headline:'Salon Promo Reel Guide: Sirf “50% OFF” Mat Bolo',description:'Salon ke liye Hindi promo reel kaise banaye: sirf 50% OFF kyun kaam nahi karta, result-feel hook, offer structure aur ₹1,499 trial. Bina fake review ke.',author:{'@type':'Person',name:site.owner.name},publisher:{'@type':'Person',name:site.owner.name},mainEntityOfPage:new URL(Astro.url.pathname, site.domain).toString()},
+ {'@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:site.domain},{'@type':'ListItem',position:2,name:'Salon Promo Reel Guide: Sirf “50% OFF” Mat Bolo',item:new URL(Astro.url.pathname, site.domain).toString()}]}
+]};
+---
+<Base title='Salon Promo Reel Guide — Hindi Offer Reel Jo Booking Laaye | Mukul Anand Bharti' description='Salon ke liye Hindi promo reel kaise banaye: sirf 50% OFF kyun kaam nahi karta, result-feel hook, offer structure aur ₹1,499 trial. Bina fake review ke.'>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<section class="section"><div class="container guide">
+<p class="small muted"><a href="/">Home</a> / Guide</p>
+<h1>Salon Promo Reel Guide: Sirf “50% OFF” Mat Bolo</h1>
+<p>Har salon 50% OFF bolta hai, isliye customer ke liye sab ek jaise lagte hain. Booking discount se nahi, us feeling se hoti hai jo customer apne baalon ya skin ke liye chahta hai — aur us dar se jo use rokta hai ki kahin kharab na ho jaye.</p>
+<div class="guide-hook"><strong>Hook example:</strong> “Baalo ka look badalna hai, par dar hai kahin kharab na ho jaye?” — ichha + dar, dono ek line mein.</div>
+<h2>Result feel karao, price baad mein</h2>
+<p>Pehle woh pal dikhao jo customer chahta hai — shaadi se pehle ka glow, fresh haircut ki confidence. Offer end mein.</p>
+<h2>Ek service, ek reel</h2>
+<p>Hair, facial, bridal sab ek reel mein nahi. Ek reel ek service aur ek saaf offer ke liye rakho.</p>
+<h2>Dar ka jawab do</h2>
+<p>“Pehle consultation, phir kaam” jaisi line dar khatam karti hai. Yahi line booking laati hai.</p>
+<h2>Fake review mat lagao</h2>
+<p>5-star review tabhi jab real customer ka ho. Jhootha review pakda gaya toh poora page gaya.</p>
+<h2>Aksar poochhe jaane wale sawaal</h2>
+<h3>Salon reel ke liye kya bhejna hoga?</h3>
+<p>Salon aur kaam ki 6-8 saaf photos, offer ki detail aur booking number. Script approval ke baad hi production hota hai.</p>
+<h3>Keemat kitni hai?</h3>
+<p>Trial reel ₹1,499 se shuru hai. Pasand aaye toh monthly pack le sakte hain.</p>
+<h3>Kya booking ki guarantee milti hai?</h3>
+<p>Nahi. Reel enquiry laata hai, booking aapke jawab aur kaam ki quality se hoti hai.</p>
+<h2>Apne business ke liye reel banwana hai?</h2>
+<p>Script pehle aap approve karenge, AI label har video par hoga, aur koi fake claim nahi hoga. Trial ₹1,499 se shuru hai.</p>
+<div class="cta-row"><a href="/work" class="btn btn-outline">Samples dekho</a><a href="/packages" class="btn btn-outline">Packages dekho</a><WhatsAppButton label="WhatsApp par START bhejo" message={site.defaultWhatsAppMessage} /></div>
+<p class="small muted">Aur guides: <a href="/guides/coaching-institute-ad-video">Coaching guide</a> · <a href="/guides/gym-ad-reel">Gym guide</a> · <a href="/guides/salon-promo-reel">Salon guide</a></p>
+</div></section>
+</Base>
+<style>.guide{max-width:760px}.guide-hook{border-left:4px solid var(--color-accent,#ff6a00);padding:1rem;margin:1.5rem 0;background:var(--color-surface-soft)}.guide h2{margin-top:2rem}</style>

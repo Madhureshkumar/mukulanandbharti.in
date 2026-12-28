@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { site } from '../../data/site';
+const faqs = [{q:'Gym reel banwane mein kya lagega?',a:'Gym ki 6-8 saaf photos ya chhote clips, trial offer ki detail aur timing. Script main likhta hoon, aap approve karte hain.'},{q:'Keemat kitni hai?',a:'Trial reel ₹1,499 se shuru hai, monthly packs bhi hain. Koi hidden charge nahi.'},{q:'Kya member badhne ki guarantee hai?',a:'Nahi. Reel ka kaam trial booking laana hai; member banana aapke mahaul aur follow-up ka kaam hai.'}];
+const schema = { '@context':'https://schema.org','@graph':[
+ {'@type':'Article',headline:'Gym Ad Reel Guide: “Best Gym” Likhnese Member Nahi Aata',description:'Gym ke liye Hindi ad reel kaise banaye: beginner ka dar, trial workout offer, equipment B-roll, hook examples aur ₹1,499 trial. Bina fake transformation claim ke.',author:{'@type':'Person',name:site.owner.name},publisher:{'@type':'Person',name:site.owner.name},mainEntityOfPage:new URL(Astro.url.pathname, site.domain).toString()},
+ {'@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))},
+ {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:site.domain},{'@type':'ListItem',position:2,name:'Gym Ad Reel Guide: “Best Gym” Likhnese Member Nahi Aata',item:new URL(Astro.url.pathname, site.domain).toString()}]}
+]};
+---
+<Base title='Gym Ad Reel Guide — Trial Workout Reel Jo Member Laaye | Mukul Anand Bharti' description='Gym ke liye Hindi ad reel kaise banaye: beginner ka dar, trial workout offer, equipment B-roll, hook examples aur ₹1,499 trial. Bina fake transformation claim ke.'>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<section class="section"><div class="container guide">
+<p class="small muted"><a href="/">Home</a> / Guide</p>
+<h1>Gym Ad Reel Guide: “Best Gym” Likhnese Member Nahi Aata</h1>
+<p>Har gym “best gym, best equipment” likhta hai, isliye koi nahi rukta. Beginner member equipment nahi dhoondhta — woh ye dhoondhta hai ki pehle din use sharminda toh nahi hona padega. Mera gym sample “Sky Se Gym Tak” isi soch par bana hai.</p>
+<div class="guide-hook"><strong>Hook example:</strong> “Best gym likhne se member nahi aata” — phir seedha beginner ke pehle din ki kahani.</div>
+<h2>Beginner ka dar dikhao</h2>
+<p>Pehla din sabse mushkil hota hai. Reel mein wahi pal dikhao — reception par welcome, trainer ka saath, halki shuruaat. Dar khatam, enquiry shuru.</p>
+<h2>Equipment nahi, mahaul becho</h2>
+<p>Machine ki list sabke paas hai. Saaf floor, roshni, logon ki energy — ye feel hota hai, list nahi.</p>
+<h2>Trial workout offer rakho</h2>
+<p>Seedha membership mat becho. Ek trial workout ka offer do, taaki aadmi pehle aa kar dekhe.</p>
+<h2>Transformation ka jhooth mat bolo</h2>
+<p>Before-after photo tabhi jab real member aur permission ho. Fake transformation se trust aur account dono jaate hain.</p>
+<h2>Aksar poochhe jaane wale sawaal</h2>
+<h3>Gym reel banwane mein kya lagega?</h3>
+<p>Gym ki 6-8 saaf photos ya chhote clips, trial offer ki detail aur timing. Script main likhta hoon, aap approve karte hain.</p>
+<h3>Keemat kitni hai?</h3>
+<p>Trial reel ₹1,499 se shuru hai, monthly packs bhi hain. Koi hidden charge nahi.</p>
+<h3>Kya member badhne ki guarantee hai?</h3>
+<p>Nahi. Reel ka kaam trial booking laana hai; member banana aapke mahaul aur follow-up ka kaam hai.</p>
+<h2>Apne business ke liye reel banwana hai?</h2>
+<p>Script pehle aap approve karenge, AI label har video par hoga, aur koi fake claim nahi hoga. Trial ₹1,499 se shuru hai.</p>
+<div class="cta-row"><a href="/work" class="btn btn-outline">Samples dekho</a><a href="/packages" class="btn btn-outline">Packages dekho</a><WhatsAppButton label="WhatsApp par START bhejo" message={site.defaultWhatsAppMessage} /></div>
+<p class="small muted">Aur guides: <a href="/guides/coaching-institute-ad-video">Coaching guide</a> · <a href="/guides/gym-ad-reel">Gym guide</a> · <a href="/guides/salon-promo-reel">Salon guide</a></p>
+</div></section>
+</Base>
+<style>.guide{max-width:760px}.guide-hook{border-left:4px solid var(--color-accent,#ff6a00);padding:1rem;margin:1.5rem 0;background:var(--color-surface-soft)}.guide h2{margin-top:2rem}</style>
