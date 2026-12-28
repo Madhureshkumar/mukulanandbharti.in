@@ -52,6 +52,50 @@ const extraPackage = site.packages[3];
   <!-- 2. Honest proof strip -->
   <ProofStrip />
 
+  <!-- 2b. Brand story -->
+  <section id="story" class="section">
+    <div class="container">
+      <h2>Meri Kahani — Hindi Mein Ad, Local Business Ke Liye</h2>
+      <p class="section-intro">
+        Main Mukul Anand Bharti hoon. Maine dekha ki coaching, gym aur dukaan wale achha kaam karte
+        hain, par unka poster ya English ad customer ko rok nahi pata. Customer apni bhasha mein
+        baat sunna chahta hai — isiliye main Hindi/Hinglish mein chhoti, cinematic ad reels banata
+        hoon jo pehle 3 second mein hook karein.
+      </p>
+      <div class="grid-cards grid-3">
+        <article class="offer-card">
+          <h3>Kyun Hindi?</h3>
+          <p class="small muted">
+            Parent demo class ke liye, beginner gym ke liye, customer cafe ke liye — faisla wohi
+            bhasha jeetti hai jo ghar par boli jaati hai. Script seedhi Hindi/Hinglish mein hoti
+            hai, corporate English mein nahi.
+          </p>
+        </article>
+        <article class="offer-card">
+          <h3>Building in public</h3>
+          <p class="small muted">
+            Main abhi seekh raha hoon aur apna kaam khule mein bana raha hoon. Koi paid-client
+            claim, fake testimonial ya result guarantee nahi hai. Jo samples dikhte hain, woh
+            labelled sample reels hain — pehle dekho, phir faisla karo.
+          </p>
+        </article>
+        <article class="offer-card">
+          <h3>Cinematic, par sachha</h3>
+          <p class="small muted">
+            “Khali Bench” coaching sample aur “Sky Se Gym Tak” gym sample jaise reels mein kahani,
+            B-roll, awaaz aur sound design hota hai — par jo facility ya offer sach nahi, woh
+            video mein nahi dikhega. AI label har video par saaf rahega.
+          </p>
+        </article>
+      </div>
+      <p class="extra-pack-note small muted">
+        Shuruaat ek trial video se hoti hai — script pehle aap approve karte hain, phir video
+        banta hai. <a href="/about">Meri poori kahani padho</a> ya
+        <a href="#packages">packages dekho</a>.
+      </p>
+    </div>
+  </section>
+
   <!-- 3. Work preview (3 spec videos) -->
   <section id="work" class="section">
     <div class="container">
@@ -61,9 +105,18 @@ const extraPackage = site.packages[3];
       </p>
 
       <div class="grid-cards grid-3">
-        {site.videos.map((video) => (
+        {site.videos.slice(0, 2).map((video) => (
           <VideoCard video={video} />
         ))}
+        <article class="offer-card coming-soon-card">
+          <span class="badge">Coming Soon</span>
+          <h3>Cafe Sample — “Pehla Bite”</h3>
+          <p class="small muted">
+            Cafe ke liye true-motion sample abhi ban raha hai. Jab tak khana screen par sach mein
+            mehsoos nahi hoga, hum kamzor version nahi lagayenge. Tab tak coaching aur gym samples
+            dekho — wahi quality cafe ke liye bhi hogi.
+          </p>
+        </article>
       </div>
 
       <div class="section-cta">
@@ -277,6 +330,12 @@ const extraPackage = site.packages[3];
     text-align: center;
     margin: 0;
     max-width: 280px;
+  }
+
+  .coming-soon-card {
+    min-width: 0;
+    overflow-wrap: break-word;
+    align-self: start;
   }
 
   /* Section CTA */
