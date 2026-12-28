@@ -154,10 +154,10 @@ export const site: SiteData = {
 
   heroEyebrow: 'Hindi AI UGC Video Ad Service — Coaching, Gym & Local Businesses, India',
   heroTitle:
-    'Hindi video ad service for local businesses — coaching, gym aur dukaan ke liye AI UGC reels.',
+    'Customer scroll kar raha hai. Aapka ad pehle 3 second mein rukna chahiye.',
   heroSubtitle:
-    'Main Mukul Anand Bharti hoon. India bhar ke coaching institutes, gyms, cafes aur local shops ke liye bina shoot ke Hindi/Hinglish AI UGC ad videos banata hoon — hook, script aur edit ke saath. Instagram Reels, Meta ads, YouTube Shorts aur WhatsApp Status ke liye 9:16 format. Spec samples labelled hain, AI content labelled hai — pehle sample dekho, phir ₹1,499 trial lo.',
-  heroPrimaryCta: 'trial - WhatsApp',
+    'Coaching, gym, cafe aur local business ke liye Hindi reels jo customer ki apni bhasha mein baat karein — hook, script, cinematic edit, captions, sab included. Bina shoot, bina camera ke saamne aaye. Pehle labelled samples dekho, phir sirf ₹1,499 mein ek trial reel se test karo.',
+  heroPrimaryCta: 'trial shuru karo — WhatsApp par START bhejo',
   heroSecondaryCta: 'Sample videos dekho',
   defaultWhatsAppMessage:
     'Hi Mukul, mujhe AI UGC ad video ke baare mein jaanna hai. Mera business: ___ City: ___',
@@ -200,6 +200,8 @@ export const site: SiteData = {
     { label: 'Script approval pehle' },
     { label: 'AI label har video par' },
     { label: '3-4 din delivery' },
+    { label: '1 revision included' },
+    { label: 'Script pasand na aaye toh production nahi' },
   ],
 
   problemOffer: {
@@ -273,6 +275,7 @@ export const site: SiteData = {
         'Script approval production se pehle',
         '1 revision included',
         'Honest AI label har video par',
+        'Best for: pehli baar test karne wale business',
       ],
       notIncluded: 'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
       whatsappMessage:
@@ -298,6 +301,7 @@ export const site: SiteData = {
         'Captions + thumbnail har video ke saath',
         'Script approval production se pehle',
         '1 revision per video included',
+        'Best for: 3 alag hooks test karke winner chunna',
       ],
       notIncluded: 'Ad chalana (Meta/Google) included nahi hai - video banana included hai.',
       whatsappMessage:
@@ -328,7 +332,7 @@ export const site: SiteData = {
       whatsappMessage:
         'Hi Mukul, mujhe ₹9,999 Monthly Pack (8 videos) chahiye. Mera business: ___ City: ___',
       isHighlighted: true,
-      badge: 'Sabse zyada value',
+      badge: 'Sabse zyada value — ₹1,250/video',
     },
     {
       id: 'monthly-12',

@@ -35,6 +35,13 @@ const extraPackage = site.packages[3];
           />
         </div>
 
+        <p class="hero-risk small">
+          Risk kam rakha hai: script pehle aap approve karte hain, pasand na aaye toh production
+          shuru hi nahi hota. Har video mein 1 revision included hai. Main abhi building phase mein
+          hoon, isliye ek time par limited projects hi leta hoon taaki quality bani rahe — koi
+          result guarantee nahi, sirf saaf kaam.
+        </p>
+
         <ul class="trust-chips" aria-label="Key promises">
           {site.trustChips.map((chip) => (
             <li class="trust-chip">{chip.label}</li>
@@ -174,6 +181,20 @@ const extraPackage = site.packages[3];
         {homePackages.map((pkg) => (
           <PackageCard pkg={pkg} />
         ))}
+      </div>
+
+      <div class="compare-box">
+        <h3>Kaunsa pack aapke liye?</h3>
+        <ul class="compare-list small">
+          <li><strong>Trial ₹1,499:</strong> 1 reel — pehle quality test karo, bada paisa mat lagao.</li>
+          <li><strong>Starter ₹4,999:</strong> 3 reels — 3 alag hooks, jo chale usi ko aage badhao.</li>
+          <li><strong>Monthly ₹9,999–₹14,999:</strong> 8–12 reels — har hafte fresh content, bina shoot ki jhanjhat.</li>
+        </ul>
+        <p class="small muted">
+          Har pack mein hook, script, edit, captions aur thumbnail included hai. Admission ya
+          sales ki guarantee koi imandaar creator nahi de sakta — main hook testing aur saaf
+          video deta hoon, faisla aapke customer ka hota hai.
+        </p>
       </div>
 
       <p class="extra-pack-note small muted">
@@ -330,6 +351,30 @@ const extraPackage = site.packages[3];
     text-align: center;
     margin: 0;
     max-width: 280px;
+  }
+
+  .hero-risk {
+    max-width: 56ch;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .compare-box {
+    margin-top: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .compare-list {
+    margin: 0 0 var(--space-3);
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
   }
 
   .coming-soon-card {
