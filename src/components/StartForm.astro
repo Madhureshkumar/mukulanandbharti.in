@@ -10,13 +10,12 @@ import WhatsAppButton from './WhatsAppButton.astro';
   <form
     id="brief-form"
     class="brief-form"
-    action="https://api.web3forms.com/submit"
+    action="https://script.google.com/macros/s/AKfycbzRuG5Vj7Buw49mgYDtl8iVknFXZTThwxp06ywOKiJGuI9FAGYP7JOXTU7d55qs6X0/exec"
     method="POST"
     data-wa-number={site.owner.whatsapp}
     novalidate
   >
-    <!-- Replace [WEB3FORMS_KEY] yourself in this file. Never share keys in chat. -->
-    <input type="hidden" name="access_key" value="[WEB3FORMS_KEY]" />
+    <!-- Leads go to Google Sheet tracker via Apps Script -->
     <input type="hidden" name="subject" value="New Video Brief — mukulanandbharti.in" />
 
     <div class="field">
@@ -149,7 +148,6 @@ import WhatsAppButton from './WhatsAppButton.astro';
       const city = String(data.get('city') || '').trim();
       const pack = String(data.get('pack') || '').trim();
       const message = String(data.get('message') || '').trim();
-      const accessKey = String(data.get('access_key') || '').trim();
 
       if (!name || phoneDigits.length < 10 || !business || !city || !pack) {
         if (errorEl) {
@@ -170,24 +168,12 @@ import WhatsAppButton from './WhatsAppButton.astro';
       const waHref = buildWaHref(form.getAttribute('data-wa-number'), waMessage);
       if (waLinkEl) waLinkEl.setAttribute('href', waHref);
 
-      // If Web3Forms key is not pasted yet, show clean ready state with WhatsApp fallback
-      if (!accessKey || accessKey.indexOf('[WEB3FORMS_KEY]') !== -1) {
-        if (summaryEl) {
-          summaryEl.textContent =
-            'Form key abhi setup nahi hai, isliye neeche green button tap karke apna ready brief WhatsApp par bhej dein.';
-        }
-        form.hidden = true;
-        if (thanksEl) thanksEl.hidden = false;
-        return;
-      }
-
       try {
         const res = await fetch(form.action, {
           method: 'POST',
           body: data,
-          headers: { Accept: 'application/json' },
+          mode: 'no-cors',
         });
-        if (!res.ok) throw new Error('Network error');
         if (summaryEl) {
           summaryEl.textContent =
             'Aapka brief submit ho gaya hai. Jaldi reply ke liye WhatsApp button bhi use kar sakte hain.';
